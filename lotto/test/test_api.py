@@ -477,3 +477,63 @@ async def test_list_game_types_rejects_invalid_include_inactive(
 
     assert response.status_code == 422
     assert fake_db.calls == []
+
+
+async def test_get_game_type_returns_404_for_unknown_id(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    game_type_id = uuid.uuid4()
+
+    response = await client.get(f"{GAME_TYPES_URL}/{game_type_id}")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Game type not found"}
+    assert fake_db.calls == [{"game_type_id": game_type_id}]
+
+
+async def test_get_game_type_rejects_invalid_id(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    response = await client.get(f"{GAME_TYPES_URL}/not-a-uuid")
+
+    assert response.status_code == 422
+    assert fake_db.calls == []
+
+
+async def test_get_game_type_returns_game_type_with_prize_tiers(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    fake_db.game_types = [
+        make_game_type(
+            prize_tiers=[
+                make_prize_tier(hits=3, fixed_prize=100),
+                make_prize_tier(hits=6, fixed_prize=0),
+            ]
+        )
+    ]
+
+    response = await client.get(f"{GAME_TYPES_URL}/{GAME_TYPE_ID}")
+
+    assert response.status_code == 200
+    assert response.json() == game_type_json()
+    assert fake_db.calls == [{"game_type_id": GAME_TYPE_ID}]
+
+
+async def test_get_game_type_returns_inactive_for_non_admin(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    fake_db.game_types = [
+        make_game_type(
+            is_active=False,
+            prize_tiers=[make_prize_tier(hits=5, fixed_prize=50)],
+        )
+    ]
+
+    response = await client.get(
+        f"{GAME_TYPES_URL}/{GAME_TYPE_ID}", headers={"X-User-Role": "player"}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == game_type_json(
+        is_active=False, prize_tiers=[{"hits": 5, "fixed_prize": 50}]
+    )

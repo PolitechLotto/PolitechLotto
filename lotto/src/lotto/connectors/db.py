@@ -63,6 +63,16 @@ def build_list_game_types_query(include_inactive: bool) -> Select[GameType]:
     return query
 
 
+def build_get_game_type_query(game_type_id: uuid.UUID) -> Select[GameType]:
+    # We intentionally *do not* filter by `is_active` here.
+    # Old games may still reference inactive game types.
+    return (
+        select(GameType)
+        .options(joinedload(GameType.prize_tiers))
+        .where(GameType.id == game_type_id)
+    )
+
+
 def build_get_game_query(game_id: uuid.UUID) -> Select[Game]:
     return (
         select(Game)
@@ -108,7 +118,9 @@ class Database:
 
     async def get_game_type(self, game_type_id: uuid.UUID) -> GameType | None:
         async with self._sessionmaker() as session:
-            return await session.get(GameType, game_type_id)
+            query = build_get_game_type_query(game_type_id)
+            result = await session.scalars(query)
+            return result.unique().first()
 
     async def count_games_of_type(self, game_type_id: uuid.UUID) -> int:
         query = build_count_games_query(None, game_type_id, None, None)

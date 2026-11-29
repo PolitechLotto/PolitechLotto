@@ -67,6 +67,7 @@ def make_game_type(**overrides: Any) -> GameType:
         "ticket_price": TICKET_PRICE,
         "default_jackpot": JACKPOT,
         "is_active": True,
+        "prize_tiers": [],
     }
     fields.update(overrides)
     return GameType(**fields)
@@ -119,6 +120,7 @@ class FakeDatabase:
         return self.game_types
 
     async def get_game_type(self, game_type_id: uuid.UUID) -> GameType | None:
+        self.calls.append({"game_type_id": game_type_id})
         return next((gt for gt in self.game_types if gt.id == game_type_id), None)
 
     async def count_games_of_type(self, game_type_id: uuid.UUID) -> int:

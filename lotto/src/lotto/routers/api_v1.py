@@ -14,6 +14,7 @@ from lotto.handlers.handlers_v1 import (
     InvalidGameError,
     create_game_handler,
     get_game_handler,
+    get_game_type_handler,
     list_game_types_handler,
     list_games_handler,
 )
@@ -106,3 +107,18 @@ async def list_game_types(
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden"
         ) from e
+
+
+@router.get(
+    "/game-types/{game_type_id}",
+    description="Returns one game type with its prize tiers.",
+    responses={404: {"description": "Game type not found"}},
+)
+async def get_game_type(
+    database: Annotated[Database, Depends(get_database)],
+    game_type_id: UUID,
+) -> GameType:
+    game_type = await get_game_type_handler(database, game_type_id)
+    if game_type is None:
+        raise HTTPException(status_code=404, detail="Game type not found")
+    return game_type

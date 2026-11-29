@@ -43,6 +43,27 @@ class GameDetails(Game):
     game_type: GameTypeSummary
 
 
+class PrizeTier(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    hits: int
+    fixed_prize: int
+
+
+class GameType(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    description: str
+    number_pool_size: int
+    number_pick_count: int
+    ticket_price: int
+    default_jackpot: int
+    is_active: bool
+    prize_tiers: list[PrizeTier]
+
+
 class GameCreate(BaseModel):
     game_type_id: UUID
     scheduled_at: AwareDatetime

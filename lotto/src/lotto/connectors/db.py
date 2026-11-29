@@ -52,6 +52,17 @@ def build_count_games_query(
     return select(func.count()).select_from(Game).where(*filters)
 
 
+def build_list_game_types_query(include_inactive: bool) -> Select[GameType]:
+    query = (
+        select(GameType)
+        .options(joinedload(GameType.prize_tiers))
+        .order_by(GameType.name.asc(), GameType.id.asc())
+    )
+    if not include_inactive:
+        query = query.where(GameType.is_active.is_(True))
+    return query
+
+
 def build_get_game_query(game_id: uuid.UUID) -> Select[Game]:
     return (
         select(Game)
@@ -89,6 +100,11 @@ class Database:
     async def get_game(self, game_id: uuid.UUID) -> Game | None:
         async with self._sessionmaker() as session:
             return await session.scalar(build_get_game_query(game_id))
+
+    async def list_game_types(self, include_inactive: bool) -> list[GameType]:
+        query = build_list_game_types_query(include_inactive)
+        async with self._sessionmaker() as session:
+            return list((await session.scalars(query)).unique().all())
 
     async def get_game_type(self, game_type_id: uuid.UUID) -> GameType | None:
         async with self._sessionmaker() as session:

@@ -6,7 +6,11 @@ import pytest
 from sqlalchemy import Select
 from sqlalchemy.dialects import postgresql
 
-from lotto.connectors.db import build_get_game_query, build_list_games_query
+from lotto.connectors.db import (
+    build_get_game_query,
+    build_list_game_types_query,
+    build_list_games_query,
+)
 from lotto.connectors.models import GameStatus
 
 from .conftest import GAME_TYPE_ID
@@ -56,6 +60,21 @@ def test_list_query_applies_all_filters_and_pagination() -> None:
     assert params["scheduled_at_2"] == DATE_TO
     assert params["param_1"] == LIMIT
     assert params["param_2"] == OFFSET
+
+
+def test_list_game_types_query_loads_prize_tiers_and_hides_inactive() -> None:
+    sql, _ = compile_query(build_list_game_types_query(False))
+
+    assert "LEFT OUTER JOIN prize_tiers" in sql
+    assert "game_types.is_active IS true" in sql
+    assert "ORDER BY game_types.name ASC, game_types.id ASC" in sql
+
+
+def test_list_game_types_query_includes_inactive() -> None:
+    sql, _ = compile_query(build_list_game_types_query(True))
+
+    assert "WHERE" not in sql
+    assert "LEFT OUTER JOIN prize_tiers" in sql
 
 
 def test_get_game_query_inner_joins_game_type_and_filters_by_id() -> None:

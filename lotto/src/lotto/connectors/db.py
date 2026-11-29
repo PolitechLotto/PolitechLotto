@@ -5,7 +5,15 @@ from sqlalchemy import ColumnElement, Select, func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import joinedload
 
-from .models import Game, GameListResult, GameStatus, GameType, NewGame
+from .models import (
+    Game,
+    GameListResult,
+    GameStatus,
+    GameType,
+    NewGame,
+    NewGameType,
+    PrizeTier,
+)
 
 
 def _games_filters(
@@ -143,3 +151,31 @@ class Database:
             session.add(game)
             await session.commit()
         return game
+
+    async def create_game_type(self, data: NewGameType) -> GameType:
+        game_type_id = uuid.uuid4()
+        game_type = GameType(
+            id=game_type_id,
+            name=data.name,
+            description=data.description,
+            number_pool_size=data.number_pool_size,
+            number_pick_count=data.number_pick_count,
+            ticket_price=data.ticket_price,
+            default_jackpot=data.default_jackpot,
+            is_active=True,
+        )
+        prize_tiers = [
+            PrizeTier(
+                game_type_id=game_type_id,
+                hits=tier.hits,
+                fixed_prize=tier.fixed_prize,
+            )
+            for tier in data.prize_tiers
+        ]
+        async with self._sessionmaker() as session:
+            session.add(game_type)
+            session.add_all(prize_tiers)
+            await session.commit()
+            created = await session.scalar(build_get_game_type_query(game_type_id))
+            assert created is not None
+            return created

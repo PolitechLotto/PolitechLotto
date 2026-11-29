@@ -537,3 +537,136 @@ async def test_get_game_type_returns_inactive_for_non_admin(
     assert response.json() == game_type_json(
         is_active=False, prize_tiers=[{"hits": 5, "fixed_prize": 50}]
     )
+
+
+def game_type_body(**overrides: Any) -> dict[str, Any]:
+    return {
+        "name": GAME_TYPE_NAME,
+        "description": "Pick 6 numbers out of 49",
+        "number_pool_size": NUMBER_POOL_SIZE,
+        "number_pick_count": NUMBER_PICK_COUNT,
+        "ticket_price": TICKET_PRICE,
+        "default_jackpot": JACKPOT,
+        "prize_tiers": [
+            {"hits": 3, "fixed_prize": 100},
+            {"hits": 6, "fixed_prize": 999},
+        ],
+    } | overrides
+
+
+async def test_create_game_type_returns_201_and_zeros_jackpot_tier(
+    write_client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    response = await write_client.post(
+        GAME_TYPES_URL, json=game_type_body(), headers=ADMIN_HEADERS
+    )
+
+    stored = fake_db.game_types[-1]
+    assert response.status_code == 201
+    assert response.json() == game_type_json(
+        id=str(stored.id),
+        prize_tiers=[
+            {"hits": 3, "fixed_prize": 100},
+            {"hits": 6, "fixed_prize": 0},
+        ],
+    )
+
+
+async def test_create_game_type_publishes_event(
+    write_client: httpx.AsyncClient, fake_broker: FakeBroker, fake_db: FakeDatabase
+) -> None:
+    await write_client.post(
+        GAME_TYPES_URL, json=game_type_body(), headers=ADMIN_HEADERS
+    )
+
+    stored = fake_db.game_types[-1]
+    _, payload = fake_broker.published[0]
+    assert payload == {"game_type_id": str(stored.id), "admin_id": ADMIN_ID}
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [{}, {"X-User-Role": "player"}, {"X-User-Role": "ADMIN"}],
+)
+async def test_create_game_type_requires_admin(
+    write_client: httpx.AsyncClient,
+    fake_db: FakeDatabase,
+    headers: dict[str, str],
+) -> None:
+    before = list(fake_db.game_types)
+
+    response = await write_client.post(
+        GAME_TYPES_URL, json=game_type_body(), headers=headers
+    )
+
+    assert response.status_code == 403
+    assert fake_db.game_types == before
+
+
+async def test_create_game_type_non_admin_gets_403_even_with_invalid_body(
+    write_client: httpx.AsyncClient,
+) -> None:
+    response = await write_client.post(
+        GAME_TYPES_URL, json={"name": ""}, headers={"X-User-Role": "player"}
+    )
+
+    assert response.status_code == 403
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"number_pool_size": 0},
+        {"number_pool_size": 100},
+        {"number_pick_count": 0},
+        {"ticket_price": -1},
+        {"default_jackpot": -1},
+        {"name": ""},
+        {"prize_tiers": []},
+        {"prize_tiers": [{"hits": 0, "fixed_prize": 1}]},
+        {"prize_tiers": [{"hits": 3, "fixed_prize": -1}]},
+        {"number_pick_count": 50},
+        {
+            "prize_tiers": [
+                {"hits": 3, "fixed_prize": 1},
+                {"hits": 3, "fixed_prize": 2},
+            ]
+        },
+        {"prize_tiers": [{"hits": 7, "fixed_prize": 0}]},
+    ],
+)
+async def test_create_game_type_invalid_body_returns_422(
+    write_client: httpx.AsyncClient,
+    fake_db: FakeDatabase,
+    overrides: dict[str, Any],
+) -> None:
+    before = list(fake_db.game_types)
+
+    response = await write_client.post(
+        GAME_TYPES_URL, json=game_type_body(**overrides), headers=ADMIN_HEADERS
+    )
+
+    assert response.status_code == 422
+    assert fake_db.game_types == before
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [
+        "name",
+        "number_pool_size",
+        "number_pick_count",
+        "ticket_price",
+        "default_jackpot",
+        "prize_tiers",
+    ],
+)
+async def test_create_game_type_missing_required_field_returns_422(
+    write_client: httpx.AsyncClient, missing: str
+) -> None:
+    body = game_type_body()
+    del body[missing]
+
+    response = await write_client.post(GAME_TYPES_URL, json=body, headers=ADMIN_HEADERS)
+
+    assert response.status_code == 422

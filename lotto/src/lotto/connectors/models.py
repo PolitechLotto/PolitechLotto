@@ -102,3 +102,20 @@ class NewGame:
     scheduled_at: datetime
     seed: str
     seed_hash: str
+
+
+@dataclass(frozen=True)
+class NewPrizeTier:
+    hits: int
+    fixed_prize: int
+
+
+@dataclass(frozen=True)
+class NewGameType:
+    name: str
+    description: str
+    number_pool_size: int
+    number_pick_count: int
+    ticket_price: int
+    default_jackpot: int
+    prize_tiers: list[NewPrizeTier]

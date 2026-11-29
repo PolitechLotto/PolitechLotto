@@ -12,13 +12,22 @@ from lotto.handlers.handlers_v1 import (
     ForbiddenError,
     GameTypeNotFoundError,
     InvalidGameError,
+    InvalidGameTypeError,
     create_game_handler,
+    create_game_type_handler,
     get_game_handler,
     get_game_type_handler,
     list_game_types_handler,
     list_games_handler,
 )
-from lotto.handlers.models import Game, GameCreate, GameDetails, GamesPage, GameType
+from lotto.handlers.models import (
+    Game,
+    GameCreate,
+    GameDetails,
+    GamesPage,
+    GameType,
+    GameTypeCreate,
+)
 
 router = APIRouter(prefix="/v1")
 
@@ -122,3 +131,26 @@ async def get_game_type(
     if game_type is None:
         raise HTTPException(status_code=404, detail="Game type not found")
     return game_type
+
+
+@router.post(
+    "/game-types",
+    status_code=status.HTTP_201_CREATED,
+    description='Creates a new game type and its prize tiers (admin "Nowy tryb gry").',
+    responses={
+        403: {"description": "The caller is not an admin"},
+        422: {"description": "A game type rule is broken"},
+    },
+)
+async def create_game_type(
+    data: GameTypeCreate,
+    admin_id: Annotated[UUID | None, Depends(require_admin)],
+    database: Annotated[Database, Depends(get_database)],
+    broker: Annotated[MessageBroker, Depends(get_broker)],
+) -> GameType:
+    try:
+        return await create_game_type_handler(database, broker, data, admin_id)
+    except InvalidGameTypeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e)
+        ) from e

@@ -16,6 +16,7 @@ from lotto.handlers.handlers_v1 import (
     InvalidGameError,
     create_game_handler,
     get_game_handler,
+    get_game_type_handler,
     list_game_types_handler,
     list_games_handler,
 )
@@ -198,6 +199,42 @@ async def test_list_game_types_rejects_include_inactive_for_non_admin(
     assert db.calls == []
 
 
+async def test_get_game_type_returns_none_for_unknown_id() -> None:
+    db = FakeDatabase()
+
+    assert await get_game_type_handler(cast(Database, db), uuid.uuid4()) is None
+
+
+async def test_get_game_type_returns_game_type_with_prize_tiers() -> None:
+    stored = make_game_type(
+        is_active=False,
+        prize_tiers=[
+            make_prize_tier(hits=3, fixed_prize=100),
+            make_prize_tier(hits=6, fixed_prize=0),
+        ],
+    )
+    db = FakeDatabase()
+    db.game_types = [stored]
+    expected = GameType(
+        id=GAME_TYPE_ID,
+        name=GAME_TYPE_NAME,
+        description=stored.description,
+        number_pool_size=NUMBER_POOL_SIZE,
+        number_pick_count=NUMBER_PICK_COUNT,
+        ticket_price=TICKET_PRICE,
+        default_jackpot=JACKPOT,
+        is_active=False,
+        prize_tiers=[
+            PrizeTier(hits=3, fixed_prize=100),
+            PrizeTier(hits=6, fixed_prize=0),
+        ],
+    )
+
+    result = await get_game_type_handler(cast(Database, db), GAME_TYPE_ID)
+
+    assert result == expected
+
+
 async def test_get_game_returns_finished_game_with_game_type() -> None:
     game = make_game_with_type(GameStatus.FINISHED)
     db = FakeDatabase([game])
@@ -309,8 +346,9 @@ async def test_create_game_generates_unique_seed_and_sha256_hash() -> None:
     await create(db)
     await create(db)
 
-    first = db.calls[-2]["create_game"]
-    second = db.calls[-1]["create_game"]
+    created_games = [call["create_game"] for call in db.calls if "create_game" in call]
+    first = created_games[-2]
+    second = created_games[-1]
     assert len(first.seed) == SEED_LENGTH
     assert first.seed_hash == hashlib.sha256(first.seed.encode()).hexdigest()
     assert first.seed != second.seed

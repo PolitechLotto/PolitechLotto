@@ -8,6 +8,7 @@ from sqlalchemy.dialects import postgresql
 
 from lotto.connectors.db import (
     build_get_game_query,
+    build_get_game_type_query,
     build_list_game_types_query,
     build_list_games_query,
 )
@@ -75,6 +76,14 @@ def test_list_game_types_query_includes_inactive() -> None:
 
     assert "WHERE" not in sql
     assert "LEFT OUTER JOIN prize_tiers" in sql
+
+
+def test_get_game_type_query_loads_prize_tiers_without_filtering_inactive() -> None:
+    sql, _ = compile_query(build_get_game_type_query(GAME_TYPE_ID))
+
+    assert "LEFT OUTER JOIN prize_tiers" in sql
+    assert "WHERE game_types.id" in sql
+    assert "game_types.is_active IS true" not in sql
 
 
 def test_get_game_query_inner_joins_game_type_and_filters_by_id() -> None:

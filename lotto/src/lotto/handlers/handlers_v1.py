@@ -68,6 +68,16 @@ async def list_game_types_handler(
     return [GameType.model_validate(game_type) for game_type in game_types]
 
 
+async def get_game_type_handler(
+    database: Database,
+    game_type_id: UUID,
+) -> GameType | None:
+    game_type = await database.get_game_type(game_type_id)
+    if game_type is None:
+        return None
+    return GameType.model_validate(game_type)
+
+
 async def get_game_handler(database: Database, game_id: UUID) -> GameDetails | None:
     game = await database.get_game(game_id)
     if game is None:

@@ -6,13 +6,14 @@ from uuid import UUID
 
 from lotto.connectors.broker import MessageBroker
 from lotto.connectors.db import Database
-from lotto.connectors.models import GameStatus, NewGame
+from lotto.connectors.models import GameStatus, NewGame, NewGameType, NewPrizeTier
 
-from .models import Game, GameCreate, GameDetails, GamesPage, GameType
+from .models import Game, GameCreate, GameDetails, GamesPage, GameType, GameTypeCreate
 
 logger = logging.getLogger(__name__)
 
 GAME_CREATED_EVENT = "game.created"
+GAME_TYPE_CREATED_EVENT = "game_type.created"
 
 
 class GameTypeNotFoundError(Exception):
@@ -20,6 +21,10 @@ class GameTypeNotFoundError(Exception):
 
 
 class InvalidGameError(Exception):
+    pass
+
+
+class InvalidGameTypeError(Exception):
     pass
 
 
@@ -75,6 +80,67 @@ async def get_game_type_handler(
     game_type = await database.get_game_type(game_type_id)
     if game_type is None:
         return None
+    return GameType.model_validate(game_type)
+
+
+def _validated_prize_tiers(data: GameTypeCreate) -> list[NewPrizeTier]:
+    if data.number_pick_count > data.number_pool_size:
+        raise InvalidGameTypeError(
+            "number_pick_count must be less than or equal to number_pool_size"
+        )
+
+    hits = [tier.hits for tier in data.prize_tiers]
+    if len(hits) != len(set(hits)):
+        raise InvalidGameTypeError("prize_tiers must not contain duplicate hits")
+    if any(hit > data.number_pick_count for hit in hits):
+        raise InvalidGameTypeError(
+            "prize_tiers hits must be between 1 and number_pick_count"
+        )
+
+    jackpot_hits = max(hits)
+    return [
+        NewPrizeTier(
+            hits=tier.hits,
+            fixed_prize=0 if tier.hits == jackpot_hits else tier.fixed_prize,
+        )
+        for tier in data.prize_tiers
+    ]
+
+
+async def create_game_type_handler(
+    database: Database,
+    broker: MessageBroker,
+    data: GameTypeCreate,
+    admin_id: UUID | None,
+) -> GameType:
+    prize_tiers = _validated_prize_tiers(data)
+    game_type = await database.create_game_type(
+        NewGameType(
+            name=data.name,
+            description=data.description,
+            number_pool_size=data.number_pool_size,
+            number_pick_count=data.number_pick_count,
+            ticket_price=data.ticket_price,
+            default_jackpot=data.default_jackpot,
+            prize_tiers=prize_tiers,
+        )
+    )
+
+    try:
+        await broker.publish(
+            GAME_TYPE_CREATED_EVENT,
+            {
+                "game_type_id": str(game_type.id),
+                "admin_id": str(admin_id) if admin_id is not None else None,
+            },
+        )
+    except Exception:
+        logger.exception(
+            "Failed to publish %s for game type %s",
+            GAME_TYPE_CREATED_EVENT,
+            game_type.id,
+        )
+
     return GameType.model_validate(game_type)
 
 

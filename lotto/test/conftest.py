@@ -10,6 +10,7 @@ from lotto.connectors.models import (
     GameStatus,
     GameType,
     NewGame,
+    NewGameType,
     PrizeTier,
 )
 
@@ -141,6 +142,30 @@ class FakeDatabase:
         )
         self.games.append(game)
         return game
+
+    async def create_game_type(self, data: NewGameType) -> GameType:
+        self.calls.append({"create_game_type": data})
+        game_type_id = uuid.uuid4()
+        game_type = make_game_type(
+            id=game_type_id,
+            name=data.name,
+            description=data.description,
+            number_pool_size=data.number_pool_size,
+            number_pick_count=data.number_pick_count,
+            ticket_price=data.ticket_price,
+            default_jackpot=data.default_jackpot,
+            is_active=True,
+            prize_tiers=[
+                make_prize_tier(
+                    game_type_id=game_type_id,
+                    hits=tier.hits,
+                    fixed_prize=tier.fixed_prize,
+                )
+                for tier in sorted(data.prize_tiers, key=lambda tier: tier.hits)
+            ],
+        )
+        self.game_types.append(game_type)
+        return game_type
 
 
 class FakeBroker:

@@ -11,10 +11,13 @@ from lotto.connectors.models import GameStatus
 from lotto.handlers.handlers_v1 import (
     ADMIN_ROLE,
     GAME_CREATED_EVENT,
+    GAME_TYPE_CREATED_EVENT,
     ForbiddenError,
     GameTypeNotFoundError,
     InvalidGameError,
+    InvalidGameTypeError,
     create_game_handler,
+    create_game_type_handler,
     get_game_handler,
     get_game_type_handler,
     list_game_types_handler,
@@ -26,6 +29,7 @@ from lotto.handlers.models import (
     GameDetails,
     GamesPage,
     GameType,
+    GameTypeCreate,
     GameTypeSummary,
     PrizeTier,
 )
@@ -432,4 +436,107 @@ async def test_create_game_raises_for_scheduled_at_in_past(delta: timedelta) -> 
         await create(db, broker, scheduled_at=datetime.now(UTC) + delta)
 
     assert db.games == []
+    assert broker.published == []
+
+
+def game_type_create(**overrides: object) -> GameTypeCreate:
+    return GameTypeCreate.model_validate(
+        {
+            "name": GAME_TYPE_NAME,
+            "description": "Pick 6 numbers out of 49",
+            "number_pool_size": NUMBER_POOL_SIZE,
+            "number_pick_count": NUMBER_PICK_COUNT,
+            "ticket_price": TICKET_PRICE,
+            "default_jackpot": JACKPOT,
+            "prize_tiers": [
+                {"hits": 3, "fixed_prize": 100},
+                {"hits": 6, "fixed_prize": 999},
+            ],
+            **overrides,
+        }
+    )
+
+
+async def create_type(
+    db: FakeDatabase | None = None,
+    broker: FakeBroker | None = None,
+    **fields: object,
+) -> GameType:
+    return await create_game_type_handler(
+        cast(Database, db or FakeDatabase()),
+        cast(MessageBroker, broker or FakeBroker()),
+        game_type_create(**fields),
+        ADMIN_ID,
+    )
+
+
+async def test_create_game_type_persists_and_zeros_jackpot_tier() -> None:
+    db = FakeDatabase()
+
+    created = await create_type(db)
+
+    stored = db.calls[-1]["create_game_type"]
+    assert stored.name == GAME_TYPE_NAME
+    assert [(tier.hits, tier.fixed_prize) for tier in stored.prize_tiers] == [
+        (3, 100),
+        (6, 0),
+    ]
+    assert created.is_active is True
+    assert created.prize_tiers == [
+        PrizeTier(hits=3, fixed_prize=100),
+        PrizeTier(hits=6, fixed_prize=0),
+    ]
+
+
+async def test_create_game_type_publishes_created_event() -> None:
+    db = FakeDatabase()
+    broker = FakeBroker()
+
+    created = await create_type(db, broker)
+
+    assert broker.published == [
+        (
+            GAME_TYPE_CREATED_EVENT,
+            {"game_type_id": str(created.id), "admin_id": str(ADMIN_ID)},
+        )
+    ]
+
+
+async def test_create_game_type_still_returns_when_publish_fails() -> None:
+    db = FakeDatabase()
+
+    created = await create_type(db, FakeBroker(error=ConnectionError("down")))
+
+    assert created.id == db.game_types[-1].id
+
+
+@pytest.mark.parametrize(
+    ("fields", "match"),
+    [
+        ({"number_pick_count": 50}, "number_pick_count"),
+        (
+            {
+                "prize_tiers": [
+                    {"hits": 3, "fixed_prize": 1},
+                    {"hits": 3, "fixed_prize": 2},
+                ]
+            },
+            "duplicate",
+        ),
+        (
+            {"prize_tiers": [{"hits": 7, "fixed_prize": 0}]},
+            "number_pick_count",
+        ),
+    ],
+)
+async def test_create_game_type_rejects_invalid_rules(
+    fields: dict[str, object], match: str
+) -> None:
+    db = FakeDatabase()
+    broker = FakeBroker()
+
+    with pytest.raises(InvalidGameTypeError, match=match):
+        await create_type(db, broker, **fields)
+
+    assert db.game_types == []
     assert broker.published == []

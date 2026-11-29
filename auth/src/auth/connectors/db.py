@@ -52,16 +52,32 @@ def build_get_user_by_login_query(login: str) -> Select[User]:
 
 
 def build_find_conflicting_users_query(email: str, username: str) -> Select[User]:
+    """Active users that already use the email or username. A deleted user's email and
+    username can be registered again."""
     return select(User).where(
         or_(
             User.email == email.lower(),
             func.lower(User.username) == username.lower(),
-        )
+        ),
+        User.deleted_at.is_(None),
     )
 
 
 def build_get_users_query(user_ids: Sequence[uuid.UUID]) -> Select[User]:
-    return select(User).where(User.id.in_(user_ids)).order_by(User.username)
+    """Active users with the given IDs. Unknown and deleted IDs are skipped."""
+    return (
+        select(User)
+        .where(User.id.in_(user_ids), User.deleted_at.is_(None))
+        .order_by(User.username)
+    )
+
+
+def build_get_user_refresh_token_query(
+    token_hash: str, user_id: uuid.UUID
+) -> Select[RefreshToken]:
+    return select(RefreshToken).where(
+        RefreshToken.token_hash == token_hash, RefreshToken.user_id == user_id
+    )
 
 
 def _users_filters(
@@ -230,27 +246,32 @@ class Database:
             await session.commit()
             return user
 
-    async def revoke_refresh_token(self, token_hash: str, now: datetime) -> bool:
-        async with self._sessionmaker() as session:
-            result = await session.execute(
-                build_revoke_refresh_token_query(token_hash, now)
-            )
-            revoked = result.scalar_one_or_none() is not None
-            await session.commit()
-            return revoked
+    async def revoke_user_refresh_token(
+        self, token_hash: str, user_id: uuid.UUID, now: datetime
+    ) -> bool:
+        """Revokes a refresh token of the given user.
 
-    async def delete_user(
-        self, user_id: uuid.UUID, email: str, username: str, now: datetime
-    ) -> User | None:
-        """Soft-deletes a user: replaces their personal data, removes the password and
-        revokes all their refresh tokens. Returns `None` if there was no such user."""
+        Returns `False` when the token is unknown or belongs to another user. A token
+        that is already revoked or expired counts as revoked.
+        """
+        query = build_get_user_refresh_token_query(token_hash, user_id)
+        async with self._sessionmaker() as session:
+            token = await session.scalar(query)
+            if token is None:
+                return False
+            if token.revoked_at is None:
+                token.revoked_at = now
+                await session.commit()
+            return True
+
+    async def soft_delete_user(self, user_id: uuid.UUID, now: datetime) -> User | None:
+        """Sets `deleted_at` and revokes all the user's refresh tokens, in one
+        transaction. Returns `None` if there is no such user or they are already
+        deleted."""
         async with self._sessionmaker() as session:
             user = await session.get(User, user_id)
             if user is None or user.deleted_at is not None:
                 return None
-            user.email = email
-            user.username = username
-            user.password_hash = ""
             user.deleted_at = now
             await session.execute(build_revoke_user_refresh_tokens_query(user_id, now))
             await session.commit()

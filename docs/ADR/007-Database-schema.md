@@ -26,8 +26,8 @@ erDiagram
     users ||--o{ refresh_tokens : has
     users {
         uuid id PK
-        string email UK
-        string username UK
+        string email UK "unique among users that are not deleted"
+        string username UK "unique among users that are not deleted, case-insensitive"
         string password_hash
         enum role "player | admin"
         timestamptz created_at
@@ -43,6 +43,9 @@ erDiagram
         timestamptz revoked_at
     }
 ```
+
+`email` and `username` are unique only among users that are not deleted (partial unique indexes
+`WHERE deleted_at IS NULL`), so a deleted user's email and username can be registered again.
 
 ### lotto
 

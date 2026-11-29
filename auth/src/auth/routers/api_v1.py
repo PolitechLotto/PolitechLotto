@@ -3,6 +3,7 @@ from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi.security import OAuth2PasswordRequestForm
 
 from auth.connectors import get_broker, get_database
 from auth.connectors.broker import MessageBroker
@@ -10,15 +11,17 @@ from auth.connectors.db import Database
 from auth.connectors.models import UserStatus
 from auth.handlers.handlers_v1 import (
     CannotDeleteSelfError,
+    CurrentUserOut,
     InvalidCredentialsError,
     InvalidRefreshTokenError,
+    PublicUserOut,
     RefreshTokenIn,
-    TokenCreate,
+    RefreshTokenNotFoundError,
     TokenOut,
     UserCreate,
+    UserNameOut,
     UserNotFoundError,
     UserOut,
-    UsersBatch,
     UsersPage,
     UserTakenError,
     batch_get_users_handler,
@@ -39,8 +42,9 @@ router = APIRouter(prefix="/v1")
 DatabaseDep = Annotated[Database, Depends(get_database)]
 BrokerDep = Annotated[MessageBroker, Depends(get_broker)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
+PasswordFormDep = Annotated[OAuth2PasswordRequestForm, Depends()]
 
-MAX_BATCH_SIZE = 100
+MAX_BATCH_SIZE = 200
 
 Responses = dict[int | str, dict[str, Any]]
 
@@ -58,6 +62,27 @@ def _not_found(e: Exception) -> HTTPException:
     return HTTPException(HTTPStatus.NOT_FOUND, detail=str(e))
 
 
+def parse_user_ids(
+    ids: Annotated[
+        str,
+        Query(description=f"Comma-separated user IDs, at most {MAX_BATCH_SIZE}."),
+    ],
+) -> list[UUID]:
+    """422 when there are more than `MAX_BATCH_SIZE` IDs or an ID is not a UUID."""
+    parts = [part.strip() for part in ids.split(",") if part.strip()]
+    if len(parts) > MAX_BATCH_SIZE:
+        raise HTTPException(
+            HTTPStatus.UNPROCESSABLE_ENTITY,
+            detail=f"At most {MAX_BATCH_SIZE} IDs are allowed.",
+        )
+    try:
+        return [UUID(part) for part in parts]
+    except ValueError:
+        raise HTTPException(
+            HTTPStatus.UNPROCESSABLE_ENTITY, detail="Every ID must be a valid UUID."
+        ) from None
+
+
 @router.post(
     "/users",
     status_code=HTTPStatus.CREATED,
@@ -65,29 +90,30 @@ def _not_found(e: Exception) -> HTTPException:
     responses={HTTPStatus.CONFLICT: {"description": "Email or username taken"}},
 )
 async def register_user(
-    data: UserCreate,
-    database: DatabaseDep,
-    broker: BrokerDep,
-    settings: SettingsDep,
+    data: UserCreate, database: DatabaseDep, broker: BrokerDep
 ) -> UserOut:
     try:
-        return await register_user_handler(database, broker, settings, data)
+        return await register_user_handler(database, broker, data)
     except UserTakenError as e:
         raise HTTPException(HTTPStatus.CONFLICT, detail=str(e)) from e
 
 
 @router.post(
     "/token",
-    description="Logs in with an email or username and a password.",
+    description="Logs in (OAuth2 password flow). `username` is a username or an email.",
     responses={HTTPStatus.UNAUTHORIZED: {"description": "Invalid credentials"}},
 )
 async def create_token(
-    data: TokenCreate, database: DatabaseDep, settings: SettingsDep
+    form: PasswordFormDep, database: DatabaseDep, settings: SettingsDep
 ) -> TokenOut:
     try:
-        return await login_handler(database, settings, data)
+        return await login_handler(database, settings, form.username, form.password)
     except InvalidCredentialsError as e:
-        raise HTTPException(HTTPStatus.UNAUTHORIZED, detail=str(e)) from e
+        raise HTTPException(
+            HTTPStatus.UNAUTHORIZED,
+            detail=str(e),
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from e
 
 
 @router.post(
@@ -108,23 +134,32 @@ async def refresh_token(
 @router.post(
     "/token:revoke",
     status_code=HTTPStatus.NO_CONTENT,
-    description="Revokes a refresh token (logout). Succeeds for unknown tokens too.",
+    description="Revokes one of the caller's refresh tokens (logout).",
+    responses={
+        **UNAUTHORIZED,
+        HTTPStatus.NOT_FOUND: {
+            "description": "The token is unknown or belongs to another user"
+        },
+    },
 )
-async def revoke_token(data: RefreshTokenIn, database: DatabaseDep) -> Response:
-    await revoke_token_handler(database, data)
+async def revoke_token(
+    data: RefreshTokenIn, user_id: UserId, database: DatabaseDep
+) -> Response:
+    try:
+        await revoke_token_handler(database, user_id, data)
+    except RefreshTokenNotFoundError as e:
+        raise HTTPException(HTTPStatus.NOT_FOUND, detail=str(e)) from e
     return Response(status_code=HTTPStatus.NO_CONTENT)
 
 
 @router.get(
     "/users/me",
-    description="Returns the logged in user.",
+    description="Returns the logged in user's own account.",
     responses={**UNAUTHORIZED, **NOT_FOUND},
 )
-async def get_current_user(
-    user_id: UserId, database: DatabaseDep, settings: SettingsDep
-) -> UserOut:
+async def get_current_user(user_id: UserId, database: DatabaseDep) -> CurrentUserOut:
     try:
-        return await get_current_user_handler(database, settings, user_id)
+        return await get_current_user_handler(database, user_id)
     except UserNotFoundError as e:
         raise _not_found(e) from e
 
@@ -147,27 +182,23 @@ async def list_users(
 
 @router.get(
     "/users:batchGet",
-    description="Returns the users with the given IDs, deleted ones included. Unknown "
-    "IDs are skipped. Admin only.",
-    responses=ADMIN_ONLY,
+    description="Returns the usernames of the users with the given IDs. Unknown and "
+    "deleted IDs are skipped.",
 )
 async def batch_get_users(
-    _: AdminId,
-    database: DatabaseDep,
-    settings: SettingsDep,
-    ids: Annotated[list[UUID], Query(min_length=1, max_length=MAX_BATCH_SIZE)],
-) -> UsersBatch:
-    return await batch_get_users_handler(database, settings, ids)
+    ids: Annotated[list[UUID], Depends(parse_user_ids)], database: DatabaseDep
+) -> list[UserNameOut]:
+    return await batch_get_users_handler(database, ids)
 
 
 @router.get(
     "/users/{user_id}",
-    description="Returns one user, deleted or not. Admin only.",
-    responses={**ADMIN_ONLY, **NOT_FOUND},
+    description="Returns a user's public profile.",
+    responses=NOT_FOUND,
 )
 async def get_user(
-    user_id: UUID, _: AdminId, database: DatabaseDep, settings: SettingsDep
-) -> UserOut:
+    user_id: UUID, database: DatabaseDep, settings: SettingsDep
+) -> PublicUserOut:
     try:
         return await get_user_handler(database, settings, user_id)
     except UserNotFoundError as e:
@@ -177,8 +208,7 @@ async def get_user(
 @router.delete(
     "/users/{user_id}",
     status_code=HTTPStatus.NO_CONTENT,
-    description="Deletes a user: removes their personal data and logs them out. "
-    "Admin only.",
+    description="Soft-deletes a user and logs them out. Admin only.",
     responses={
         **ADMIN_ONLY,
         **NOT_FOUND,

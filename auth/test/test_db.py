@@ -15,6 +15,7 @@ from auth.connectors.db import (
     build_count_users_query,
     build_find_conflicting_users_query,
     build_get_user_by_login_query,
+    build_get_user_refresh_token_query,
     build_get_users_query,
     build_list_users_query,
     build_revoke_refresh_token_query,
@@ -45,10 +46,10 @@ def test_login_query_matches_email_or_username_of_active_users() -> None:
     assert params["lower_1"] == "gracz@example.com"
 
 
-def test_conflict_query_includes_deleted_users() -> None:
+def test_conflict_query_skips_deleted_users() -> None:
     sql, params = compile_query(build_find_conflicting_users_query("A@B.pl", "Nowy"))
 
-    assert "deleted_at" not in sql.split("WHERE")[1]
+    assert "users.deleted_at IS NULL" in sql
     assert params["email_1"] == "a@b.pl"
     assert params["lower_1"] == "nowy"
 
@@ -59,7 +60,7 @@ def test_get_users_query_filters_by_ids() -> None:
     sql, params = compile_query(build_get_users_query(ids))
 
     assert "users.id IN (__[POSTCOMPILE_id_1])" in sql
-    assert "deleted_at" not in sql.split("WHERE")[1]
+    assert "users.deleted_at IS NULL" in sql
     assert params["id_1"] == ids
 
 
@@ -117,14 +118,32 @@ def test_revoke_user_tokens_query() -> None:
     assert params["user_id_1"] == USER_ID
 
 
+def test_user_refresh_token_query_matches_hash_and_owner() -> None:
+    sql, params = compile_query(build_get_user_refresh_token_query("hash", USER_ID))
+
+    assert "refresh_tokens.token_hash = %(token_hash_1)s" in sql
+    assert "refresh_tokens.user_id = %(user_id_1)s::UUID" in sql
+    assert (params["token_hash_1"], params["user_id_1"]) == ("hash", USER_ID)
+
+
 def test_user_role_enum_stores_lowercase_values() -> None:
     enum_type = User.__table__.c.role.type
     assert list(enum_type.enums) == ["player", "admin"]  # type: ignore[attr-defined]
 
 
-def test_email_username_and_token_hash_are_unique() -> None:
-    assert User.__table__.c.email.unique
-    assert User.__table__.c.username.unique
+def test_email_and_username_are_unique_among_active_users() -> None:
+    indexes = {index.name: index for index in User.__table__.indexes}
+    for name, column in [
+        ("uq_users_email_active", "users.email"),
+        ("uq_users_username_active", "lower(users.username)"),
+    ]:
+        index = indexes[name]
+        assert index.unique
+        [expression] = index.expressions
+        assert str(expression) == column
+        where = index.dialect_options["postgresql"]["where"]
+        assert str(where) == "users.deleted_at IS NULL"
+    assert not User.__table__.c.email.unique
     assert RefreshToken.__table__.c.token_hash.unique
 
 
@@ -267,42 +286,65 @@ async def test_rotate_rolls_back_for_unusable_token(
     assert session.added == []
 
 
-@pytest.mark.parametrize(("owner", "expected"), [(USER_ID, True), (None, False)])
-async def test_revoke_reports_whether_token_was_revoked(
-    database: Database, owner: uuid.UUID | None, expected: bool
+async def test_revoke_user_token_sets_revoked_at(database: Database) -> None:
+    token = RefreshToken(
+        user_id=USER_ID, token_hash="hash", expires_at=NOW + timedelta(days=1)
+    )
+    session = FakeSession(scalar_result=token)
+    use_session(database, session)
+
+    assert await database.revoke_user_refresh_token("hash", USER_ID, NOW)
+    assert token.revoked_at == NOW
+    assert session.committed
+
+
+async def test_revoke_user_token_keeps_first_revocation(database: Database) -> None:
+    earlier = NOW - timedelta(hours=1)
+    token = RefreshToken(
+        user_id=USER_ID,
+        token_hash="hash",
+        expires_at=NOW + timedelta(days=1),
+        revoked_at=earlier,
+    )
+    use_session(database, FakeSession(scalar_result=token))
+
+    assert await database.revoke_user_refresh_token("hash", USER_ID, NOW)
+    assert token.revoked_at == earlier
+
+
+async def test_revoke_user_token_reports_unknown_token(database: Database) -> None:
+    session = FakeSession(scalar_result=None)
+    use_session(database, session)
+
+    assert not await database.revoke_user_refresh_token("hash", USER_ID, NOW)
+    assert not session.committed
+
+
+async def test_soft_delete_user_keeps_data_and_revokes_tokens(
+    database: Database,
 ) -> None:
-    use_session(database, FakeSession(execute_result=owner))
-
-    assert await database.revoke_refresh_token("hash", NOW) is expected
-
-
-async def test_delete_user_replaces_personal_data(database: Database) -> None:
     user = make_user()
     session = FakeSession(get_result=user)
     use_session(database, session)
 
-    result = await database.delete_user(USER_ID, "x@deleted.invalid", "deleted_x", NOW)
+    result = await database.soft_delete_user(USER_ID, NOW)
 
     assert result is user
-    assert (user.email, user.username, user.password_hash) == (
-        "x@deleted.invalid",
-        "deleted_x",
-        "",
-    )
     assert user.deleted_at == NOW
+    assert (user.email, user.username) == ("gracz@example.com", "gracz")
     sql, _ = compile_query(session.statements[0])
     assert sql.startswith("UPDATE refresh_tokens SET revoked_at=")
     assert session.committed
 
 
 @pytest.mark.parametrize("user", [None, make_user(deleted_at=NOW)])
-async def test_delete_user_skips_unknown_or_deleted_users(
+async def test_soft_delete_user_skips_unknown_or_deleted_users(
     database: Database, user: User | None
 ) -> None:
     session = FakeSession(get_result=user)
     use_session(database, session)
 
-    assert await database.delete_user(USER_ID, "e", "u", NOW) is None
+    assert await database.soft_delete_user(USER_ID, NOW) is None
     assert not session.committed
 
 

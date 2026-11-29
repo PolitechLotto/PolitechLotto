@@ -82,7 +82,11 @@ class FakeDatabase:
 
     async def get_users(self, user_ids: Sequence[uuid.UUID]) -> list[User]:
         self.calls.append(("get_users", list(user_ids)))
-        return [self.users[i] for i in user_ids if i in self.users]
+        return [
+            self.users[i]
+            for i in user_ids
+            if i in self.users and self.users[i].deleted_at is None
+        ]
 
     async def get_user_by_login(self, login: str) -> User | None:
         self.calls.append(("get_user_by_login", login))
@@ -101,7 +105,8 @@ class FakeDatabase:
         return [
             user
             for user in self.users.values()
-            if user.email == email or user.username.lower() == username.lower()
+            if user.deleted_at is None
+            and (user.email == email or user.username.lower() == username.lower())
         ]
 
     async def list_users(
@@ -151,21 +156,22 @@ class FakeDatabase:
         self.tokens[new_token.token_hash] = StoredToken(user.id, new_token.expires_at)
         return user
 
-    async def revoke_refresh_token(self, token_hash: str, now: datetime) -> bool:
-        token = self._usable_token(token_hash, now)
-        if token is None:
+    async def revoke_user_refresh_token(
+        self, token_hash: str, user_id: uuid.UUID, now: datetime
+    ) -> bool:
+        self.calls.append(("revoke_user_refresh_token", user_id))
+        token = self.tokens.get(token_hash)
+        if token is None or token.user_id != user_id:
             return False
-        token.revoked_at = now
+        if token.revoked_at is None:
+            token.revoked_at = now
         return True
 
-    async def delete_user(
-        self, user_id: uuid.UUID, email: str, username: str, now: datetime
-    ) -> User | None:
-        self.calls.append(("delete_user", user_id))
+    async def soft_delete_user(self, user_id: uuid.UUID, now: datetime) -> User | None:
+        self.calls.append(("soft_delete_user", user_id))
         user = self.users.get(user_id)
         if user is None or user.deleted_at is not None:
             return None
-        user.email, user.username, user.password_hash = email, username, ""
         user.deleted_at = now
         for token in self.tokens.values():
             if token.user_id == user_id and token.revoked_at is None:

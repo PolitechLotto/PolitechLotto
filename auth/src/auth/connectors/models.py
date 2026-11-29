@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, Enum, ForeignKey, String
+from sqlalchemy import DateTime, Enum, ForeignKey, Index, String, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -29,8 +29,9 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
-    email: Mapped[str] = mapped_column(String(254), unique=True)
-    username: Mapped[str] = mapped_column(String(32), unique=True)
+    # Unique among users that are not deleted, see the indexes below.
+    email: Mapped[str] = mapped_column(String(254))
+    username: Mapped[str] = mapped_column(String(32))
     password_hash: Mapped[str] = mapped_column(String)
     role: Mapped[UserRole] = mapped_column(
         Enum(
@@ -58,3 +59,19 @@ class RefreshToken(Base):
     token_hash: Mapped[str] = mapped_column(String(64), unique=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# A deleted user's email and username can be registered again, so they are unique only
+# among users that are not deleted. Usernames are compared case-insensitively.
+Index(
+    "uq_users_email_active",
+    User.email,
+    unique=True,
+    postgresql_where=User.deleted_at.is_(None),
+)
+Index(
+    "uq_users_username_active",
+    func.lower(User.username),
+    unique=True,
+    postgresql_where=User.deleted_at.is_(None),
+)

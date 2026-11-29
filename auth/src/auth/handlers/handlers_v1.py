@@ -26,7 +26,7 @@ from auth.settings import Settings
 
 logger = logging.getLogger(__name__)
 
-USER_CREATED_EVENT = "user.created"
+USER_REGISTERED_EVENT = "user.registered"
 USER_DELETED_EVENT = "user.deleted"
 
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
@@ -57,6 +57,10 @@ class InvalidRefreshTokenError(Exception):
     pass
 
 
+class RefreshTokenNotFoundError(Exception):
+    """The refresh token is unknown or belongs to another user."""
+
+
 class CannotDeleteSelfError(Exception):
     pass
 
@@ -82,31 +86,55 @@ class UserCreate(BaseModel):
 
 
 class UserOut(BaseModel):
+    """A user's own account data. Returned by `POST /users`."""
+
     id: UUID
     email: str
     username: str
     role: UserRole
     created_at: datetime
+
+
+class CurrentUserOut(UserOut):
+    """Returned by `GET /users/me`."""
+
+    last_login_at: datetime | None
+
+
+class AdminUserOut(BaseModel):
+    """A user as the admin panel sees them. Returned by `GET /users`."""
+
+    id: UUID
+    username: str
+    email: str
+    role: UserRole
+    created_at: datetime
     last_login_at: datetime | None
     last_seen_at: datetime | None
     is_online: bool
-    deleted_at: datetime | None
+
+
+class PublicUserOut(BaseModel):
+    """A user's public profile. Returned by `GET /users/{user_id}`."""
+
+    id: UUID
+    username: str
+    last_login_at: datetime | None
+    is_online: bool
+
+
+class UserNameOut(BaseModel):
+    """Returned by `GET /users:batchGet`."""
+
+    id: UUID
+    username: str
 
 
 class UsersPage(BaseModel):
-    items: list[UserOut]
+    items: list[AdminUserOut]
     total: int
     limit: int
     offset: int
-
-
-class UsersBatch(BaseModel):
-    items: list[UserOut]
-
-
-class TokenCreate(BaseModel):
-    login: str = Field(min_length=1, max_length=254, description="Email or username.")
-    password: str = Field(min_length=1, max_length=128)
 
 
 class RefreshTokenIn(BaseModel):
@@ -125,22 +153,34 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
-def _to_user_out(user: User, settings: Settings, now: datetime) -> UserOut:
-    is_online = (
+def _is_online(user: User, settings: Settings, now: datetime) -> bool:
+    return (
         user.deleted_at is None
         and user.last_seen_at is not None
         and user.last_seen_at >= now - settings.online_window
     )
+
+
+def _user_out(user: User) -> UserOut:
     return UserOut(
         id=user.id,
         email=user.email,
         username=user.username,
         role=user.role,
         created_at=user.created_at,
+    )
+
+
+def _admin_user_out(user: User, settings: Settings, now: datetime) -> AdminUserOut:
+    return AdminUserOut(
+        id=user.id,
+        username=user.username,
+        email=user.email,
+        role=user.role,
+        created_at=user.created_at,
         last_login_at=user.last_login_at,
         last_seen_at=user.last_seen_at,
-        is_online=is_online,
-        deleted_at=user.deleted_at,
+        is_online=_is_online(user, settings, now),
     )
 
 
@@ -175,7 +215,7 @@ def _token_out(
 
 
 async def register_user_handler(
-    database: Database, broker: MessageBroker, settings: Settings, data: UserCreate
+    database: Database, broker: MessageBroker, data: UserCreate
 ) -> UserOut:
     for user in await database.find_conflicting_users(data.email, data.username):
         if user.email == data.email:
@@ -196,26 +236,22 @@ async def register_user_handler(
 
     await _publish(
         broker,
-        USER_CREATED_EVENT,
-        {
-            "user_id": str(user.id),
-            "email": user.email,
-            "username": user.username,
-            "role": str(user.role),
-            "created_at": user.created_at.isoformat(),
-        },
+        USER_REGISTERED_EVENT,
+        {"user_id": str(user.id), "email": user.email, "username": user.username},
     )
-    return _to_user_out(user, settings, _now())
+    return _user_out(user)
 
 
 async def login_handler(
-    database: Database, settings: Settings, data: TokenCreate
+    database: Database, settings: Settings, login: str, password: str
 ) -> TokenOut:
-    user = await database.get_user_by_login(data.login.strip())
+    """`login` is a username or an email. The same error is raised for an unknown or
+    deleted user and for a wrong password."""
+    user = await database.get_user_by_login(login.strip())
     if user is None:
-        verify_password(data.password, DUMMY_PASSWORD_HASH)
+        verify_password(password, DUMMY_PASSWORD_HASH)
         raise InvalidCredentialsError("Invalid login or password.")
-    if not verify_password(data.password, user.password_hash):
+    if not verify_password(password, user.password_hash):
         raise InvalidCredentialsError("Invalid login or password.")
 
     now = _now()
@@ -237,21 +273,25 @@ async def refresh_token_handler(
     return _token_out(settings, user, refresh_token, now)
 
 
-async def revoke_token_handler(database: Database, data: RefreshTokenIn) -> None:
-    # Like RFC 7009, an unknown or already revoked token is not an error.
-    await database.revoke_refresh_token(hash_refresh_token(data.refresh_token), _now())
+async def revoke_token_handler(
+    database: Database, user_id: UUID, data: RefreshTokenIn
+) -> None:
+    revoked = await database.revoke_user_refresh_token(
+        hash_refresh_token(data.refresh_token), user_id, _now()
+    )
+    if not revoked:
+        raise RefreshTokenNotFoundError("Refresh token not found.")
 
 
-async def get_current_user_handler(
-    database: Database, settings: Settings, user_id: UUID
-) -> UserOut:
+async def get_current_user_handler(database: Database, user_id: UUID) -> CurrentUserOut:
     user = await database.get_user(user_id)
     if user is None or user.deleted_at is not None:
         raise UserNotFoundError("User not found.")
-    now = _now()
-    await database.touch_last_seen(user.id, now)
-    user.last_seen_at = now
-    return _to_user_out(user, settings, now)
+    # The app calls this endpoint on start, so it also marks the user as online.
+    await database.touch_last_seen(user.id, _now())
+    return CurrentUserOut(
+        **_user_out(user).model_dump(), last_login_at=user.last_login_at
+    )
 
 
 async def list_users_handler(
@@ -266,7 +306,7 @@ async def list_users_handler(
         status, now - settings.online_window, limit, offset
     )
     return UsersPage(
-        items=[_to_user_out(user, settings, now) for user in result.items],
+        items=[_admin_user_out(user, settings, now) for user in result.items],
         total=result.total,
         limit=limit,
         offset=offset,
@@ -275,20 +315,27 @@ async def list_users_handler(
 
 async def get_user_handler(
     database: Database, settings: Settings, user_id: UUID
-) -> UserOut:
+) -> PublicUserOut:
     user = await database.get_user(user_id)
-    if user is None:
+    if user is None or user.deleted_at is not None:
         raise UserNotFoundError("User not found.")
-    return _to_user_out(user, settings, _now())
+    return PublicUserOut(
+        id=user.id,
+        username=user.username,
+        last_login_at=user.last_login_at,
+        is_online=_is_online(user, settings, _now()),
+    )
 
 
 async def batch_get_users_handler(
-    database: Database, settings: Settings, user_ids: Sequence[UUID]
-) -> UsersBatch:
+    database: Database, user_ids: Sequence[UUID]
+) -> list[UserNameOut]:
+    """Unknown and deleted IDs are skipped."""
     unique_ids = list(dict.fromkeys(user_ids))
+    if not unique_ids:
+        return []
     users = await database.get_users(unique_ids)
-    now = _now()
-    return UsersBatch(items=[_to_user_out(user, settings, now) for user in users])
+    return [UserNameOut(id=user.id, username=user.username) for user in users]
 
 
 async def delete_user_handler(
@@ -297,22 +344,12 @@ async def delete_user_handler(
     if user_id == admin_id:
         raise CannotDeleteSelfError("Admins cannot delete their own account.")
 
-    now = _now()
-    user = await database.delete_user(
-        user_id,
-        email=f"deleted-{user_id.hex}@deleted.invalid",
-        username=f"deleted_{user_id.hex[:24]}",
-        now=now,
-    )
+    user = await database.soft_delete_user(user_id, _now())
     if user is None:
         raise UserNotFoundError("User not found.")
 
     await _publish(
         broker,
         USER_DELETED_EVENT,
-        {
-            "user_id": str(user_id),
-            "deleted_by": str(admin_id),
-            "deleted_at": now.isoformat(),
-        },
+        {"user_id": str(user_id), "admin_id": str(admin_id)},
     )

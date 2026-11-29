@@ -15,7 +15,7 @@ class Settings:
     jwt_algorithm: str = "HS256"
     jwt_issuer: str = "politechlotto-auth"
     access_token_ttl: timedelta = timedelta(minutes=15)
-    refresh_token_ttl: timedelta = timedelta(days=30)
+    refresh_token_ttl: timedelta = timedelta(days=7)
     online_window: timedelta = timedelta(minutes=5)
     """A user is online when they were last seen within this window."""
 
@@ -32,6 +32,6 @@ def get_settings() -> Settings:
             minutes=int(os.environ.get("ACCESS_TOKEN_TTL_MINUTES", "15"))
         ),
         refresh_token_ttl=timedelta(
-            days=int(os.environ.get("REFRESH_TOKEN_TTL_DAYS", "30"))
+            days=int(os.environ.get("REFRESH_TOKEN_TTL_DAYS", "7"))
         ),
     )

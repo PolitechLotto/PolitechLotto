@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from sqlalchemy import ARRAY, DateTime, Enum, ForeignKey, Integer, String
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
@@ -78,8 +78,21 @@ class Game(Base):
     seed: Mapped[str] = mapped_column(String)
     winning_numbers: Mapped[list[int] | None] = mapped_column(ARRAY(Integer))
 
+    game_type: Mapped[GameType] = relationship(lazy="raise")
+
 
 @dataclass(frozen=True)
 class GameListResult:
     items: list[Game]
     total: int
+
+
+@dataclass(frozen=True)
+class NewGame:
+    game_type_id: uuid.UUID
+    name: str
+    ticket_price: int
+    jackpot: int
+    scheduled_at: datetime
+    seed: str
+    seed_hash: str

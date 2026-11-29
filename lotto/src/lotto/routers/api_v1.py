@@ -9,13 +9,15 @@ from lotto.connectors.broker import MessageBroker
 from lotto.connectors.db import Database
 from lotto.connectors.models import GameStatus
 from lotto.handlers.handlers_v1 import (
+    ForbiddenError,
     GameTypeNotFoundError,
     InvalidGameError,
     create_game_handler,
     get_game_handler,
+    list_game_types_handler,
     list_games_handler,
 )
-from lotto.handlers.models import Game, GameCreate, GameDetails, GamesPage
+from lotto.handlers.models import Game, GameCreate, GameDetails, GamesPage, GameType
 
 router = APIRouter(prefix="/v1")
 
@@ -83,4 +85,24 @@ async def create_game(
     except InvalidGameError as e:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e)
+        ) from e
+
+
+@router.get(
+    "/game-types",
+    description="Lists game types (e.g. 6 z 49, 5 z 42).",
+    responses={
+        403: {"description": "include_inactive=true and the caller is not an admin."},
+    },
+)
+async def list_game_types(
+    database: Annotated[Database, Depends(get_database)],
+    include_inactive: bool = False,
+    x_user_role: Annotated[str | None, Header()] = None,
+) -> list[GameType]:
+    try:
+        return await list_game_types_handler(database, include_inactive, x_user_role)
+    except ForbiddenError as e:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden"
         ) from e

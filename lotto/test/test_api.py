@@ -14,16 +14,20 @@ from lotto.routers.api_v1 import router
 from .conftest import (
     GAME_TYPE_ID,
     GAME_TYPE_NAME,
+    JACKPOT,
     NUMBER_PICK_COUNT,
     NUMBER_POOL_SIZE,
+    TICKET_PRICE,
     FakeBroker,
     FakeDatabase,
     make_game,
     make_game_type,
     make_game_with_type,
+    make_prize_tier,
 )
 
 URL = "/v1/games"
+GAME_TYPES_URL = "/v1/game-types"
 DEFAULT_LIMIT = 20
 DEFAULT_OFFSET = 0
 LIMIT = 5
@@ -366,3 +370,110 @@ async def test_create_game_missing_required_field_returns_422(
     response = await write_client.post(URL, json=body, headers=ADMIN_HEADERS)
 
     assert response.status_code == 422
+
+
+def game_type_json(**overrides: Any) -> dict[str, Any]:
+    return {
+        "id": str(GAME_TYPE_ID),
+        "name": GAME_TYPE_NAME,
+        "description": "Pick 6 numbers out of 49",
+        "number_pool_size": NUMBER_POOL_SIZE,
+        "number_pick_count": NUMBER_PICK_COUNT,
+        "ticket_price": TICKET_PRICE,
+        "default_jackpot": JACKPOT,
+        "is_active": True,
+        "prize_tiers": [
+            {"hits": 3, "fixed_prize": 100},
+            {"hits": 6, "fixed_prize": 0},
+        ],
+    } | overrides
+
+
+async def test_list_game_types_returns_types_with_prize_tiers(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    fake_db.game_types = [
+        make_game_type(
+            prize_tiers=[
+                make_prize_tier(hits=3, fixed_prize=100),
+                make_prize_tier(hits=6, fixed_prize=0),
+            ]
+        )
+    ]
+
+    response = await client.get(GAME_TYPES_URL)
+
+    assert response.status_code == 200
+    assert response.json() == [game_type_json()]
+    assert fake_db.calls == [{"include_inactive": False}]
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [{}, {"X-User-Role": "player"}, {"X-User-Role": "ADMIN"}],
+)
+async def test_list_game_types_include_inactive_requires_admin(
+    client: httpx.AsyncClient, fake_db: FakeDatabase, headers: dict[str, str]
+) -> None:
+    response = await client.get(
+        GAME_TYPES_URL, params={"include_inactive": True}, headers=headers
+    )
+
+    assert response.status_code == 403
+    assert response.json() == {"detail": "Forbidden"}
+    assert fake_db.calls == []
+
+
+async def test_list_game_types_admin_can_include_inactive(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    inactive_id = uuid.uuid4()
+    fake_db.game_types = [
+        make_game_type(prize_tiers=[make_prize_tier(hits=3, fixed_prize=100)]),
+        make_game_type(
+            id=inactive_id,
+            name="Mini",
+            is_active=False,
+            prize_tiers=[
+                make_prize_tier(hits=5, fixed_prize=50, game_type_id=inactive_id)
+            ],
+        ),
+    ]
+
+    response = await client.get(
+        GAME_TYPES_URL, params={"include_inactive": True}, headers=ADMIN_HEADERS
+    )
+
+    assert response.status_code == 200
+    assert response.json() == [
+        game_type_json(prize_tiers=[{"hits": 3, "fixed_prize": 100}]),
+        game_type_json(
+            id=str(inactive_id),
+            name="Mini",
+            is_active=False,
+            prize_tiers=[{"hits": 5, "fixed_prize": 50}],
+        ),
+    ]
+    assert fake_db.calls == [{"include_inactive": True}]
+
+
+async def test_list_game_types_include_inactive_false_is_public(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    response = await client.get(
+        GAME_TYPES_URL,
+        params={"include_inactive": False},
+        headers={"X-User-Role": "player"},
+    )
+
+    assert response.status_code == 200
+    assert fake_db.calls == [{"include_inactive": False}]
+
+
+async def test_list_game_types_rejects_invalid_include_inactive(
+    client: httpx.AsyncClient, fake_db: FakeDatabase
+) -> None:
+    response = await client.get(GAME_TYPES_URL, params={"include_inactive": "maybe"})
+
+    assert response.status_code == 422
+    assert fake_db.calls == []

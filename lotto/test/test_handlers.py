@@ -9,11 +9,14 @@ from lotto.connectors.broker import MessageBroker
 from lotto.connectors.db import Database
 from lotto.connectors.models import GameStatus
 from lotto.handlers.handlers_v1 import (
+    ADMIN_ROLE,
     GAME_CREATED_EVENT,
+    ForbiddenError,
     GameTypeNotFoundError,
     InvalidGameError,
     create_game_handler,
     get_game_handler,
+    list_game_types_handler,
     list_games_handler,
 )
 from lotto.handlers.models import (
@@ -21,7 +24,9 @@ from lotto.handlers.models import (
     GameCreate,
     GameDetails,
     GamesPage,
+    GameType,
     GameTypeSummary,
+    PrizeTier,
 )
 
 from .conftest import (
@@ -41,6 +46,7 @@ from .conftest import (
     make_game,
     make_game_type,
     make_game_with_type,
+    make_prize_tier,
 )
 
 DATE_FROM = datetime(2026, 11, 1, tzinfo=UTC)
@@ -140,6 +146,56 @@ async def test_mixed_statuses_are_masked_independently() -> None:
 
     assert page.games[0].seed == SEED
     assert page.games[1].seed is None
+
+
+async def test_list_game_types_passes_include_inactive(fake_db: FakeDatabase) -> None:
+    await list_game_types_handler(cast(Database, fake_db), True, ADMIN_ROLE)
+
+    assert fake_db.calls == [{"include_inactive": True}]
+
+
+async def test_list_game_types_returns_types_with_prize_tiers() -> None:
+    stored = make_game_type(
+        prize_tiers=[
+            make_prize_tier(hits=3, fixed_prize=100),
+            make_prize_tier(hits=6, fixed_prize=0),
+        ]
+    )
+    db = FakeDatabase()
+    db.game_types = [stored]
+    expected = [
+        GameType(
+            id=GAME_TYPE_ID,
+            name=GAME_TYPE_NAME,
+            description=stored.description,
+            number_pool_size=NUMBER_POOL_SIZE,
+            number_pick_count=NUMBER_PICK_COUNT,
+            ticket_price=TICKET_PRICE,
+            default_jackpot=JACKPOT,
+            is_active=True,
+            prize_tiers=[
+                PrizeTier(hits=3, fixed_prize=100),
+                PrizeTier(hits=6, fixed_prize=0),
+            ],
+        )
+    ]
+
+    result = await list_game_types_handler(cast(Database, db), False, None)
+
+    assert result == expected
+
+
+@pytest.mark.parametrize("role", [None, "player", "ADMIN"])
+async def test_list_game_types_rejects_include_inactive_for_non_admin(
+    role: str | None,
+) -> None:
+    db = FakeDatabase()
+    db.game_types = [make_game_type()]
+
+    with pytest.raises(ForbiddenError):
+        await list_game_types_handler(cast(Database, db), True, role)
+
+    assert db.calls == []
 
 
 async def test_get_game_returns_finished_game_with_game_type() -> None:

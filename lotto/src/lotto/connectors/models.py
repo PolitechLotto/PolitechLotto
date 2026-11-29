@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import enum
 import uuid
 from dataclasses import dataclass
@@ -28,6 +30,10 @@ class GameType(Base):
     ticket_price: Mapped[int] = mapped_column(Integer)
     default_jackpot: Mapped[int] = mapped_column(Integer)
     is_active: Mapped[bool] = mapped_column(default=True)
+    prize_tiers: Mapped[list[PrizeTier]] = relationship(
+        lazy="raise",
+        order_by="PrizeTier.hits",
+    )
 
 
 class PrizeTier(Base):

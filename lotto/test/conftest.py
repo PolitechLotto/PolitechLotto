@@ -10,6 +10,7 @@ from lotto.connectors.models import (
     GameStatus,
     GameType,
     NewGame,
+    PrizeTier,
 )
 
 GAME_TYPE_ID = uuid.UUID("11111111-1111-1111-1111-111111111111")
@@ -43,6 +44,17 @@ def make_game(status: GameStatus = GameStatus.SCHEDULED, **overrides: Any) -> Ga
     }
     fields.update(overrides)
     return Game(**fields)
+
+
+def make_prize_tier(**overrides: Any) -> PrizeTier:
+    fields: dict[str, Any] = {
+        "id": uuid.uuid4(),
+        "game_type_id": GAME_TYPE_ID,
+        "hits": 3,
+        "fixed_prize": 100,
+    }
+    fields.update(overrides)
+    return PrizeTier(**fields)
 
 
 def make_game_type(**overrides: Any) -> GameType:
@@ -101,6 +113,10 @@ class FakeDatabase:
     async def get_game(self, game_id: uuid.UUID) -> Game | None:
         self.calls.append({"game_id": game_id})
         return next((game for game in self.games if game.id == game_id), None)
+
+    async def list_game_types(self, include_inactive: bool) -> list[GameType]:
+        self.calls.append({"include_inactive": include_inactive})
+        return self.game_types
 
     async def get_game_type(self, game_type_id: uuid.UUID) -> GameType | None:
         return next((gt for gt in self.game_types if gt.id == game_type_id), None)

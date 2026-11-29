@@ -8,7 +8,7 @@ from lotto.connectors.broker import MessageBroker
 from lotto.connectors.db import Database
 from lotto.connectors.models import GameStatus, NewGame
 
-from .models import Game, GameCreate, GameDetails, GamesPage
+from .models import Game, GameCreate, GameDetails, GamesPage, GameType
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +21,13 @@ class GameTypeNotFoundError(Exception):
 
 class InvalidGameError(Exception):
     pass
+
+
+class ForbiddenError(Exception):
+    pass
+
+
+ADMIN_ROLE = "admin"
 
 
 def _hide_unrevealed[T: Game](game: T) -> T:
@@ -48,6 +55,17 @@ async def list_games_handler(
     )
     games = [_hide_unrevealed(Game.model_validate(game)) for game in result.items]
     return GamesPage(games=games, total=result.total, limit=limit, offset=offset)
+
+
+async def list_game_types_handler(
+    database: Database,
+    include_inactive: bool,
+    caller_role: str | None,
+) -> list[GameType]:
+    if include_inactive and caller_role != ADMIN_ROLE:
+        raise ForbiddenError
+    game_types = await database.list_game_types(include_inactive)
+    return [GameType.model_validate(game_type) for game_type in game_types]
 
 
 async def get_game_handler(database: Database, game_id: UUID) -> GameDetails | None:

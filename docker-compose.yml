@@ -1,4 +1,6 @@
-# Local development stack. Run from the repo root: docker compose up --build
+# Local development stack. Run from the repo root:
+#   cp .env.example .env
+#   docker compose up --build
 # Service ports are not published; only the gateway will be exposed (POL-44).
 
 x-backend-service: &backend-service
@@ -16,24 +18,37 @@ services:
   auth:
     <<: *backend-service
     build: ./auth
+    environment:
+      DATABASE_URL: ${AUTH_DATABASE_URL:?copy .env.example to .env}
+      BROKER_URL: ${BROKER_URL:?copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
     volumes:
       - ./auth/src:/app
 
   lotto:
     <<: *backend-service
     build: ./lotto
+    environment:
+      DATABASE_URL: ${LOTTO_DATABASE_URL:?copy .env.example to .env}
+      BROKER_URL: ${BROKER_URL:?copy .env.example to .env}
     volumes:
       - ./lotto/src:/app
 
   betting:
     <<: *backend-service
     build: ./betting
+    environment:
+      DATABASE_URL: ${BETTING_DATABASE_URL:?copy .env.example to .env}
+      LOTTO_URL: ${LOTTO_URL:?copy .env.example to .env}
+      WALLET_URL: ${WALLET_URL:?copy .env.example to .env}
     volumes:
       - ./betting/src:/app
 
   admin:
     <<: *backend-service
     build: ./admin
+    environment:
+      DATABASE_URL: ${ADMIN_DATABASE_URL:?copy .env.example to .env}
     volumes:
       - ./admin/src:/app
 

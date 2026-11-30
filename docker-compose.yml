@@ -1,0 +1,44 @@
+# Local development stack. Run from the repo root: docker compose up --build
+# Service ports are not published; only the gateway will be exposed (POL-44).
+
+x-backend-service: &backend-service
+  restart: unless-stopped
+  networks:
+    - backend
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/alive', timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 10s
+
+services:
+  auth:
+    <<: *backend-service
+    build: ./auth
+    volumes:
+      - ./auth/src:/app
+
+  lotto:
+    <<: *backend-service
+    build: ./lotto
+    volumes:
+      - ./lotto/src:/app
+
+  betting:
+    <<: *backend-service
+    build: ./betting
+    volumes:
+      - ./betting/src:/app
+
+  admin:
+    <<: *backend-service
+    build: ./admin
+    volumes:
+      - ./admin/src:/app
+
+  # TODO: add wallet once POL-19 is done.
+
+networks:
+  backend:
+    name: politechlotto-backend

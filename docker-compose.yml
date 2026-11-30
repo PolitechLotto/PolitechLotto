@@ -1,0 +1,89 @@
+# PolitechLotto backend (ADR 002, ADR 004).
+# The gateway is the only container with a published port; everything else is
+# reachable only on the Compose network.
+
+x-service-env: &service-env
+  BROKER_URL: amqp://guest:guest@rabbitmq:5672/
+
+x-service-depends-on: &service-depends-on
+  postgres:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "${GATEWAY_PORT:-8080}:80"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-politechlotto-dev-secret-change-me-in-production}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-http://localhost:3000}
+    # No depends_on: the gateway resolves upstreams at request time, so it
+    # starts even when the services are still down.
+
+  auth:
+    build: ./auth
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+asyncpg://auth:auth@postgres:5432/auth
+      JWT_SECRET: ${JWT_SECRET:-politechlotto-dev-secret-change-me-in-production}
+    depends_on: *service-depends-on
+
+  lotto:
+    build: ./lotto
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+asyncpg://lotto:lotto@postgres:5432/lotto
+    depends_on: *service-depends-on
+
+  betting:
+    build: ./betting
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+asyncpg://betting:betting@postgres:5432/betting
+      LOTTO_URL: http://lotto:8000/api
+      WALLET_URL: http://wallet:8000/internal
+    depends_on: *service-depends-on
+
+  wallet:
+    build: ./wallet
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+asyncpg://wallet:wallet@postgres:5432/wallet
+    depends_on: *service-depends-on
+
+  admin:
+    build: ./admin
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+asyncpg://admin:admin@postgres:5432/admin
+    depends_on: *service-depends-on
+
+  postgres:
+    image: postgres:19.0-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./docker/postgres/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4.4.1-management-alpine
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  postgres-data:
+  rabbitmq-data:

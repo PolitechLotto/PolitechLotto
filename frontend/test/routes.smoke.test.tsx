@@ -19,6 +19,7 @@ const db = JSON.parse(
 	readFileSync(resolve(__dirname, "../public/mock/db.json"), "utf8"),
 ) as MockDb;
 const ids = db.meta.current_user_ids;
+const someGame = db.lotto.games.find((g) => g.status === "finished");
 
 beforeAll(() => {
 	vi.stubGlobal("fetch", async () => new Response(JSON.stringify(db)));
@@ -68,7 +69,7 @@ describe("as a guest", () => {
 		["/login", "Zaloguj się"],
 		["/register", "Załóż konto"],
 		["/leaderboard", "Ranking"],
-		["/games/some-game", "Szczegóły gry"],
+		[`/games/${someGame?.id}`, someGame?.name ?? ""],
 		["/players/some-player", "Profil gracza"],
 	])("opens %s", async (path, title) => {
 		await renderAt(path);

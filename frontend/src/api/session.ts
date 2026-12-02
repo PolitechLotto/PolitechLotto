@@ -2,6 +2,7 @@
 // Saved in localStorage so a reload keeps the session.
 
 import { useSyncExternalStore } from "react";
+import { ApiError } from "./types";
 
 export type SessionRole = "guest" | "player" | "admin";
 
@@ -46,6 +47,13 @@ function subscribe(listener: () => void): () => void {
 
 export function useSession(): Session {
 	return useSyncExternalStore(subscribe, getSession, getSession);
+}
+
+/** Throws a 403 like the gateway would, unless an admin is logged in. */
+export function requireAdmin(): void {
+	if (current.role !== "admin") {
+		throw new ApiError(403, "Tylko administrator ma dostęp do tych danych.");
+	}
 }
 
 /** Returns the logged-in user's ID, or throws a 401 like the gateway would. */

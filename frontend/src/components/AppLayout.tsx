@@ -5,8 +5,9 @@ import { Outlet, useRouter } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { I18nProvider, RouterProvider } from "react-aria-components";
 import { LOCALE } from "#/lib/format";
+import { Footer } from "./Footer";
 
-/** The page frame: providers and the current page. */
+/** The page frame: providers, the current page and the footer. */
 export function AppLayout() {
 	const router = useRouter();
 	return (
@@ -18,6 +19,7 @@ export function AppLayout() {
 					<main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
 						<Outlet />
 					</main>
+					<Footer />
 					{import.meta.env.DEV && import.meta.env.MODE !== "test" && (
 						<TanStackDevtools
 							config={{ position: "bottom-left" }}

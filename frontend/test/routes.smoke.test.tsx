@@ -20,6 +20,7 @@ const db = JSON.parse(
 ) as MockDb;
 const ids = db.meta.current_user_ids;
 const someGame = db.lotto.games.find((g) => g.status === "finished");
+const someGameType = db.lotto.game_types[0];
 
 beforeAll(() => {
 	vi.stubGlobal("fetch", async () => new Response(JSON.stringify(db)));
@@ -129,7 +130,7 @@ describe("as an admin", () => {
 	it.each([
 		["/admin/games", "Gry"],
 		["/admin/games/new", "Nowy rodzaj gry"],
-		["/admin/games/some-type", "Edycja rodzaju gry"],
+		[`/admin/games/${someGameType.id}`, `Edycja: ${someGameType.name}`],
 		["/admin/games/plan", "Zaplanuj losowanie"],
 		["/admin/players", "Gracze"],
 		["/admin/statistics", "Statystyki"],

@@ -21,6 +21,14 @@ const ids = db.meta.current_user_ids;
 
 beforeAll(() => {
 	vi.stubGlobal("fetch", async () => new Response(JSON.stringify(db)));
+	vi.stubGlobal(
+		"ResizeObserver",
+		class {
+			observe() {}
+			unobserve() {}
+			disconnect() {}
+		},
+	);
 	vi.stubGlobal("scrollTo", () => {});
 	vi.stubGlobal("matchMedia", () => ({
 		matches: false,
@@ -88,9 +96,11 @@ describe("as a player", () => {
 		const balance = db.wallet.wallets.find((w) => w.user_id === ids.player);
 		const expected = formatPoints(balance?.balance ?? 0);
 
-		expect(
-			await screen.findByText(expected, undefined, { timeout: 3000 }),
-		).toBeInTheDocument();
+		const link = await screen.findByRole("link", { name: "Stan portfela" });
+
+		await vi.waitFor(() => expect(link).toHaveTextContent(expected), {
+			timeout: 3000,
+		});
 	});
 });
 

@@ -29,6 +29,8 @@ export function stubBrowser() {
 		},
 	);
 	vi.stubGlobal("scrollTo", () => {});
+	// HeroUI waits for animations when switching tabs; jsdom has none.
+	Element.prototype.getAnimations ??= () => [];
 	vi.stubGlobal("matchMedia", () => ({
 		matches: false,
 		addEventListener() {},

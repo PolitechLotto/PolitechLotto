@@ -18,6 +18,7 @@ import { routeTree } from "#/routeTree.gen";
 const db = JSON.parse(
 	readFileSync(resolve(__dirname, "../public/mock/db.json"), "utf8"),
 ) as MockDb;
+const ids = db.meta.current_user_ids;
 
 beforeAll(() => {
 	vi.stubGlobal("fetch", async () => new Response(JSON.stringify(db)));
@@ -95,10 +96,10 @@ describe("as a guest", () => {
 });
 
 describe("as a player", () => {
-	beforeAll(() => setSession({ role: "player", userId: "player-1" }));
+	beforeAll(() => setSession({ role: "player", userId: ids.player }));
 
 	it.each([
-		["/dashboard", "Pulpit"],
+		["/dashboard", "Cześć, demo_player"],
 		["/wallet", "Portfel"],
 		["/profile", "Mój profil"],
 	])("opens %s", async (path, title) => {
@@ -121,7 +122,7 @@ describe("as a player", () => {
 });
 
 describe("as an admin", () => {
-	beforeAll(() => setSession({ role: "admin", userId: "admin-1" }));
+	beforeAll(() => setSession({ role: "admin", userId: ids.admin }));
 
 	it.each([
 		["/admin/games", "Gry"],

@@ -1,0 +1,3563 @@
+{
+	"meta": {
+		"description": "Mock snapshot of PolitechLotto backend data, shaped after ADR 007. Timestamps are shifted at load time so that generated_at maps to the current time.",
+		"generated_at": "2026-12-01T12:00:00.000Z",
+		"current_user_ids": {
+			"player": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+			"admin": "3d58ce20-fe80-4793-a0b2-21905baa60b3"
+		}
+	},
+	"auth": {
+		"users": [
+			{
+				"id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"email": "demo.player@example.com",
+				"username": "demo_player",
+				"role": "player",
+				"created_at": "2026-05-15T02:00:00.000Z",
+				"last_login_at": "2026-11-30T00:00:00.000Z",
+				"last_seen_at": "2026-12-01T11:59:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"email": "admin@example.com",
+				"username": "admin",
+				"role": "admin",
+				"created_at": "2026-05-23T22:00:00.000Z",
+				"last_login_at": "2026-11-30T22:00:00.000Z",
+				"last_seen_at": "2026-12-01T11:58:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "134ad24e-9980-4ca1-a119-7065657dbf5e",
+				"email": "kasia.k@example.com",
+				"username": "kasia_k",
+				"role": "player",
+				"created_at": "2026-06-02T06:00:00.000Z",
+				"last_login_at": "2026-11-28T15:00:00.000Z",
+				"last_seen_at": "2026-12-01T11:56:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "24b299d7-67a9-49b1-af4b-2e634067c8ad",
+				"email": "bartek99@example.com",
+				"username": "bartek99",
+				"role": "player",
+				"created_at": "2026-06-11T11:00:00.000Z",
+				"last_login_at": "2026-11-30T10:00:00.000Z",
+				"last_seen_at": "2026-12-01T04:25:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "39201609-d980-4efb-a8f4-1f440309a429",
+				"email": "lucky.star@example.com",
+				"username": "lucky_star",
+				"role": "player",
+				"created_at": "2026-06-20T02:00:00.000Z",
+				"last_login_at": "2026-12-01T08:00:00.000Z",
+				"last_seen_at": "2026-12-01T04:27:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "523d9e31-5b8a-4bee-a9be-392d0cffd8b3",
+				"email": "ola.numbers@example.com",
+				"username": "ola_numbers",
+				"role": "player",
+				"created_at": "2026-06-29T01:00:00.000Z",
+				"last_login_at": "2026-11-28T12:00:00.000Z",
+				"last_seen_at": "2026-12-01T03:11:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "40ca0979-0c31-457a-a9b4-68903f6cd580",
+				"email": "mr.jackpot@example.com",
+				"username": "mr_jackpot",
+				"role": "player",
+				"created_at": "2026-07-08T10:00:00.000Z",
+				"last_login_at": "2026-11-30T20:00:00.000Z",
+				"last_seen_at": "2026-12-01T03:43:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "c17d3a58-3c65-4a54-a6f6-cd42c532cf2a",
+				"email": "zosia.w@example.com",
+				"username": "zosia_w",
+				"role": "player",
+				"created_at": "2026-07-16T21:00:00.000Z",
+				"last_login_at": "2026-11-29T10:00:00.000Z",
+				"last_seen_at": "2026-12-01T10:20:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "ab1cce36-e215-4608-a0fd-3d52c1038688",
+				"email": "piotr.gra@example.com",
+				"username": "piotr_gra",
+				"role": "player",
+				"created_at": "2026-07-25T19:00:00.000Z",
+				"last_login_at": "2026-11-30T00:00:00.000Z",
+				"last_seen_at": "2026-12-01T04:57:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "a6e3db59-4a11-415c-a0cd-27d518202c88",
+				"email": "night.owl@example.com",
+				"username": "night_owl",
+				"role": "player",
+				"created_at": "2026-08-03T16:00:00.000Z",
+				"last_login_at": "2026-11-29T23:00:00.000Z",
+				"last_seen_at": "2026-12-01T05:15:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "b762295c-91f4-449f-ab04-28a73708b18a",
+				"email": "anna.m@example.com",
+				"username": "anna_m",
+				"role": "player",
+				"created_at": "2026-08-13T06:00:00.000Z",
+				"last_login_at": "2026-11-30T12:00:00.000Z",
+				"last_seen_at": "2026-12-01T02:33:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "e62b8bcc-21d7-4f37-a1ab-f477863b0bd4",
+				"email": "tomek.lotto@example.com",
+				"username": "tomek_lotto",
+				"role": "player",
+				"created_at": "2026-08-21T21:00:00.000Z",
+				"last_login_at": "2026-12-01T07:00:00.000Z",
+				"last_seen_at": "2026-12-01T06:41:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "13ca05f7-945e-4659-a51d-a6abfd2eddac",
+				"email": "quickpick.queen@example.com",
+				"username": "quickpick_queen",
+				"role": "player",
+				"created_at": "2026-08-31T04:00:00.000Z",
+				"last_login_at": "2026-11-28T13:00:00.000Z",
+				"last_seen_at": "2026-12-01T11:53:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "df3c6ecc-3336-4d23-aa18-315cbb3fc6d6",
+				"email": "marek.7@example.com",
+				"username": "marek_7",
+				"role": "player",
+				"created_at": "2026-09-09T06:00:00.000Z",
+				"last_login_at": "2026-11-30T15:00:00.000Z",
+				"last_seen_at": "2026-12-01T11:51:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "e0b4341c-457b-49b6-af43-815ace7f5bae",
+				"email": "ewa.draws@example.com",
+				"username": "ewa_draws",
+				"role": "player",
+				"created_at": "2026-09-17T23:00:00.000Z",
+				"last_login_at": "2026-11-30T21:00:00.000Z",
+				"last_seen_at": "2026-12-01T04:10:00.000Z",
+				"deleted_at": null
+			},
+			{
+				"id": "ce594d95-7058-42bc-afce-448aea1007f0",
+				"email": "kuba.k@example.com",
+				"username": "kuba_k",
+				"role": "player",
+				"created_at": "2026-09-27T08:00:00.000Z",
+				"last_login_at": "2026-11-29T13:00:00.000Z",
+				"last_seen_at": "2026-12-01T08:35:00.000Z",
+				"deleted_at": null
+			}
+		]
+	},
+	"lotto": {
+		"game_types": [
+			{
+				"id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"name": "Klasyk 6/49",
+				"description": "Wybierz 6 liczb z 49. Klasyka gatunku.",
+				"number_pool_size": 49,
+				"number_pick_count": 6,
+				"ticket_price": 3,
+				"default_jackpot": 20000,
+				"is_active": true
+			},
+			{
+				"id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"name": "Mini Lotto",
+				"description": "Pięć liczb z 42, losowanie dwa razy dziennie.",
+				"number_pool_size": 42,
+				"number_pick_count": 5,
+				"ticket_price": 2,
+				"default_jackpot": 5000,
+				"is_active": true
+			},
+			{
+				"id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"name": "Szybka Trójka",
+				"description": "Trzy liczby z 20. Losowanie co godzinę.",
+				"number_pool_size": 20,
+				"number_pick_count": 3,
+				"ticket_price": 1,
+				"default_jackpot": 300,
+				"is_active": true
+			},
+			{
+				"id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"name": "Super 7",
+				"description": "Siedem liczb z 35. Wstrzymana na czas zmiany zasad.",
+				"number_pool_size": 35,
+				"number_pick_count": 7,
+				"ticket_price": 4,
+				"default_jackpot": 40000,
+				"is_active": false
+			}
+		],
+		"prize_tiers": [
+			{
+				"id": "d841ecb7-3be6-47ec-acbe-2d9aeb5f94d6",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"hits": 3,
+				"fixed_prize": 10
+			},
+			{
+				"id": "53909f6f-5831-44e3-afd7-6b03a933145e",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"hits": 4,
+				"fixed_prize": 100
+			},
+			{
+				"id": "d3ad8175-4568-4fe7-a586-b84d44a393fd",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"hits": 5,
+				"fixed_prize": 1500
+			},
+			{
+				"id": "b9f58c61-6921-45fc-aca8-d1e2663adae0",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"hits": 6,
+				"fixed_prize": 0
+			},
+			{
+				"id": "40d51ccc-93d6-421b-a09f-551c3ee581ff",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"hits": 3,
+				"fixed_prize": 15
+			},
+			{
+				"id": "eec19880-0dfb-48fc-ac6b-2bbbaea9fb8c",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"hits": 4,
+				"fixed_prize": 250
+			},
+			{
+				"id": "11cea975-ec35-4a02-a69a-856b55df1076",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"hits": 5,
+				"fixed_prize": 0
+			},
+			{
+				"id": "f0b6f41e-3c74-4ed5-a3a6-212078e008a2",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"hits": 2,
+				"fixed_prize": 5
+			},
+			{
+				"id": "465ec6f1-0b7f-4cdb-a864-d57eeee9d2f5",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"hits": 3,
+				"fixed_prize": 0
+			},
+			{
+				"id": "329d2ec8-d056-4d39-a658-823d8488c772",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"hits": 4,
+				"fixed_prize": 20
+			},
+			{
+				"id": "f69a4cfa-b405-4e6b-ac8f-7678accaee53",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"hits": 5,
+				"fixed_prize": 200
+			},
+			{
+				"id": "750823e3-c1fd-438e-ac9d-0ed41c42a304",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"hits": 6,
+				"fixed_prize": 3000
+			},
+			{
+				"id": "2a5830a0-60f5-4c98-a9e7-91f7a2de167b",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"hits": 7,
+				"fixed_prize": 0
+			}
+		],
+		"game_schedules": [
+			{
+				"id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"interval_minutes": 1440,
+				"next_game_at": "2026-12-01T20:49:00.000Z",
+				"is_active": true
+			},
+			{
+				"id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"interval_minutes": 720,
+				"next_game_at": "2026-12-01T14:44:00.000Z",
+				"is_active": true
+			},
+			{
+				"id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"interval_minutes": 60,
+				"next_game_at": "2026-12-01T12:23:00.000Z",
+				"is_active": true
+			},
+			{
+				"id": "2773acbf-c44b-4a81-afd9-fdf7a355ae9f",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"interval_minutes": 10080,
+				"next_game_at": "2026-12-15T19:14:00.000Z",
+				"is_active": false
+			}
+		],
+		"games": [
+			{
+				"id": "46619a64-2404-4cd7-ae2e-162c63e9100e",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #101",
+				"ticket_price": 3,
+				"jackpot": 20300,
+				"status": "finished",
+				"scheduled_at": "2026-11-15T20:49:00.000Z",
+				"started_at": "2026-11-15T20:49:00.000Z",
+				"finished_at": "2026-11-15T20:51:00.000Z",
+				"seed_hash": "e31f4d66eb46411423cc23d073256cce3d8e56a7691b40cc877ef224302bdd53",
+				"seed": "3fb75ffc73982eff64fd9f199be5fa67",
+				"winning_numbers": [
+					13,
+					21,
+					24,
+					27,
+					36,
+					38
+				]
+			},
+			{
+				"id": "d3a61f7a-13f1-42c0-acad-efead46b9138",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #102",
+				"ticket_price": 3,
+				"jackpot": 21000,
+				"status": "finished",
+				"scheduled_at": "2026-11-16T20:49:00.000Z",
+				"started_at": "2026-11-16T20:49:00.000Z",
+				"finished_at": "2026-11-16T20:51:00.000Z",
+				"seed_hash": "5c286d6c2b3b9ed66ea058afdbf5e0cc62b75e2077ea8d6afd1196a799a8f6fa",
+				"seed": "070f1e4d713829412074119bb9ffac75",
+				"winning_numbers": [
+					7,
+					19,
+					33,
+					34,
+					45,
+					48
+				]
+			},
+			{
+				"id": "fd868301-4a89-42b4-afbd-86ba26e72b6e",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #103",
+				"ticket_price": 3,
+				"jackpot": 20100,
+				"status": "finished",
+				"scheduled_at": "2026-11-17T20:49:00.000Z",
+				"started_at": "2026-11-17T20:49:00.000Z",
+				"finished_at": "2026-11-17T20:51:00.000Z",
+				"seed_hash": "c5d938c8134d7b570e1181699697f07603ff9d1299dd0bdc3a98134d1eb05c06",
+				"seed": "f478c95ae568833a4eef83239f68c469",
+				"winning_numbers": [
+					4,
+					5,
+					6,
+					29,
+					41,
+					47
+				]
+			},
+			{
+				"id": "0af15fbb-2e90-4a91-a602-112795ab979d",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #104",
+				"ticket_price": 3,
+				"jackpot": 21000,
+				"status": "finished",
+				"scheduled_at": "2026-11-18T20:49:00.000Z",
+				"started_at": "2026-11-18T20:49:00.000Z",
+				"finished_at": "2026-11-18T20:51:00.000Z",
+				"seed_hash": "d3c8ae9b03ac6dbb16ec62f121be16caa41c1a56b0b6b24a3c3510c86ef98530",
+				"seed": "ad4b00f0e836e05bb89ef888d7009087",
+				"winning_numbers": [
+					1,
+					5,
+					10,
+					13,
+					14,
+					29
+				]
+			},
+			{
+				"id": "0bc4b847-6083-4a9d-a580-81f96d996c70",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #105",
+				"ticket_price": 3,
+				"jackpot": 20500,
+				"status": "finished",
+				"scheduled_at": "2026-11-19T20:49:00.000Z",
+				"started_at": "2026-11-19T20:49:00.000Z",
+				"finished_at": "2026-11-19T20:51:00.000Z",
+				"seed_hash": "ecc1cd26bb0ccaa16e565e3f61439be24bf860a1ec4069ca18d831395dc75dae",
+				"seed": "e9bdb18245dd9c283e5ab01046aa7c8a",
+				"winning_numbers": [
+					8,
+					11,
+					14,
+					22,
+					37,
+					38
+				]
+			},
+			{
+				"id": "76d189bc-690d-4c24-af21-3306a639d4ee",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #106",
+				"ticket_price": 3,
+				"jackpot": 20200,
+				"status": "finished",
+				"scheduled_at": "2026-11-20T20:49:00.000Z",
+				"started_at": "2026-11-20T20:49:00.000Z",
+				"finished_at": "2026-11-20T20:51:00.000Z",
+				"seed_hash": "c0bcf73dfc87d885208ed110af6dd1bb740121e1ef4ea2e8fdb95692788a8262",
+				"seed": "f3ed2ad67df73ef54e180d2b3e932b4b",
+				"winning_numbers": [
+					4,
+					9,
+					20,
+					39,
+					40,
+					41
+				]
+			},
+			{
+				"id": "14fc69e5-6326-4995-aa1c-670f8a541704",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #107",
+				"ticket_price": 3,
+				"jackpot": 20100,
+				"status": "finished",
+				"scheduled_at": "2026-11-21T20:49:00.000Z",
+				"started_at": "2026-11-21T20:49:00.000Z",
+				"finished_at": "2026-11-21T20:51:00.000Z",
+				"seed_hash": "05aa49415ef0f0e8e50ddd77fe3b8745f556525db0316ccfad7e5a8ec2e96f26",
+				"seed": "8743c661e62145b1db0c3b141b30c7ba",
+				"winning_numbers": [
+					5,
+					12,
+					14,
+					15,
+					20,
+					29
+				]
+			},
+			{
+				"id": "25ee575f-1a29-471b-ade4-d51372905de4",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #108",
+				"ticket_price": 3,
+				"jackpot": 20000,
+				"status": "finished",
+				"scheduled_at": "2026-11-22T20:49:00.000Z",
+				"started_at": "2026-11-22T20:49:00.000Z",
+				"finished_at": "2026-11-22T20:51:00.000Z",
+				"seed_hash": "d36dfb570530af5bb7c640b80b6a73ce110786e249d9e820dbefe0d76dcd7c23",
+				"seed": "86a49694144cfabf3fdca68dad9da794",
+				"winning_numbers": [
+					13,
+					14,
+					26,
+					30,
+					35,
+					38
+				]
+			},
+			{
+				"id": "2613d16d-3521-4976-a322-bfeedab8b0d7",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #109",
+				"ticket_price": 3,
+				"jackpot": 20100,
+				"status": "finished",
+				"scheduled_at": "2026-11-23T20:49:00.000Z",
+				"started_at": "2026-11-23T20:49:00.000Z",
+				"finished_at": "2026-11-23T20:51:00.000Z",
+				"seed_hash": "adc7a1863fdeebb3153f0d22b4f557a83f532d7ed2dcc8008289028725abe825",
+				"seed": "f1a280458979017978c69e96a3eb9a11",
+				"winning_numbers": [
+					2,
+					6,
+					14,
+					21,
+					28,
+					34
+				]
+			},
+			{
+				"id": "bfbfbd78-6a7c-41d4-a391-e28b174f150b",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #110",
+				"ticket_price": 3,
+				"jackpot": 20700,
+				"status": "finished",
+				"scheduled_at": "2026-11-24T20:49:00.000Z",
+				"started_at": "2026-11-24T20:49:00.000Z",
+				"finished_at": "2026-11-24T20:51:00.000Z",
+				"seed_hash": "a3ce0f950fff2d1042677ad9f79e33d7c69e4ef674154234a970df4585073bd8",
+				"seed": "fb88bd0e8bb943b140d64adfbde85f5d",
+				"winning_numbers": [
+					2,
+					8,
+					12,
+					13,
+					17,
+					46
+				]
+			},
+			{
+				"id": "4c986a45-503b-4a4d-a645-2015b2ae46b8",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #111",
+				"ticket_price": 3,
+				"jackpot": 20900,
+				"status": "finished",
+				"scheduled_at": "2026-11-25T20:49:00.000Z",
+				"started_at": "2026-11-25T20:49:00.000Z",
+				"finished_at": "2026-11-25T20:51:00.000Z",
+				"seed_hash": "d7e2dbb28a1fd42372e8dfe385fba428a96bee157a2407de3c9315db0f2910f3",
+				"seed": "caa54a0f7bcd34c4062586f1766ca5a9",
+				"winning_numbers": [
+					24,
+					30,
+					31,
+					35,
+					45,
+					48
+				]
+			},
+			{
+				"id": "5c2dbc08-b286-48f5-a354-ac4bf9b0ab80",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #112",
+				"ticket_price": 3,
+				"jackpot": 20300,
+				"status": "finished",
+				"scheduled_at": "2026-11-26T20:49:00.000Z",
+				"started_at": "2026-11-26T20:49:00.000Z",
+				"finished_at": "2026-11-26T20:51:00.000Z",
+				"seed_hash": "47238f560596d314c28ff31e7795c3c2e70cf08f59797a260eb0fee82e7281a8",
+				"seed": "d6bb8f4da593d0c72b416d56efbe6be4",
+				"winning_numbers": [
+					3,
+					4,
+					22,
+					24,
+					38,
+					45
+				]
+			},
+			{
+				"id": "0d95e0b2-d4dc-4f38-a486-35727d49f6ba",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #113",
+				"ticket_price": 3,
+				"jackpot": 20600,
+				"status": "cancelled",
+				"scheduled_at": "2026-11-27T20:49:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "3bba5a56862ca548a16354eb5258b0003fdc00a574fcaaedb6308813308b16dd",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "f9488c95-0a42-4e99-ac5e-72c63e415a91",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #114",
+				"ticket_price": 3,
+				"jackpot": 20500,
+				"status": "finished",
+				"scheduled_at": "2026-11-28T20:49:00.000Z",
+				"started_at": "2026-11-28T20:49:00.000Z",
+				"finished_at": "2026-11-28T20:51:00.000Z",
+				"seed_hash": "bdc71db8e4fbffd24f7d8d9c33159c1dc6a43320d9d879a1cafdb3033a606d4b",
+				"seed": "2865f394a7ea3e56728304f95405e8d0",
+				"winning_numbers": [
+					9,
+					15,
+					22,
+					33,
+					35,
+					39
+				]
+			},
+			{
+				"id": "0a3c5ca8-37de-4e2f-ac21-21f93b75e783",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #115",
+				"ticket_price": 3,
+				"jackpot": 20000,
+				"status": "finished",
+				"scheduled_at": "2026-11-29T20:49:00.000Z",
+				"started_at": "2026-11-29T20:49:00.000Z",
+				"finished_at": "2026-11-29T20:51:00.000Z",
+				"seed_hash": "f337624aeda28b683d028d12ce07464dc0cbd9e8907307fa8470138da7dfb375",
+				"seed": "4065ef224c54f87f6db41e7dfc0f8576",
+				"winning_numbers": [
+					1,
+					2,
+					22,
+					28,
+					41,
+					46
+				]
+			},
+			{
+				"id": "66453ce1-4cab-4c59-a9fc-72bac2c2f2ee",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #116",
+				"ticket_price": 3,
+				"jackpot": 20200,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T20:49:00.000Z",
+				"started_at": "2026-11-30T20:49:00.000Z",
+				"finished_at": "2026-11-30T20:51:00.000Z",
+				"seed_hash": "2150df5520bc987c625352fb88ebf69965a2e8f03f484012e66a08794076ca95",
+				"seed": "1da080543c0eab8aa1941a35ac84a7da",
+				"winning_numbers": [
+					8,
+					22,
+					27,
+					42,
+					45,
+					47
+				]
+			},
+			{
+				"id": "5a51f623-5091-4419-a96b-110fe49abadc",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #117",
+				"ticket_price": 3,
+				"jackpot": 23300,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-01T20:49:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "e43676be42d25de2f7c690d6a61e6aae91d6a13554c3fd3a14d568883e2536d0",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "956c0e3e-e7f9-4e87-a5a5-d6c2a878f14f",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #118",
+				"ticket_price": 3,
+				"jackpot": 20700,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-02T20:49:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "409e3bf09d83234aefd9de538d8529f42c897ce1011eb88ebc9c91eb79a2ff79",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "976d067b-ab9c-4ecd-a641-d3cb6c9dc771",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": "93f27cda-846c-4b32-a302-4019573ac957",
+				"name": "Klasyk 6/49 #119",
+				"ticket_price": 3,
+				"jackpot": 20800,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-03T20:49:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "24e41a171aca14f2d6500c2e43cc5c0a54aaf7c021b318513eb2b8e92468591f",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "a17a7afe-bbd0-4fba-a1b8-32ad1ffb62bd",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #101",
+				"ticket_price": 2,
+				"jackpot": 5200,
+				"status": "finished",
+				"scheduled_at": "2026-11-23T14:44:00.000Z",
+				"started_at": "2026-11-23T14:44:00.000Z",
+				"finished_at": "2026-11-23T14:46:00.000Z",
+				"seed_hash": "95ba92041e2e84edd48ad629a8194d812e7188948dbd240c0181bc0d9b16b762",
+				"seed": "0f471044c7ee38eb4a0065895ccd7e13",
+				"winning_numbers": [
+					7,
+					22,
+					27,
+					28,
+					31
+				]
+			},
+			{
+				"id": "2afcdef8-aa5d-4c49-abe8-6fb1faf8ae8c",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #102",
+				"ticket_price": 2,
+				"jackpot": 5100,
+				"status": "finished",
+				"scheduled_at": "2026-11-24T02:44:00.000Z",
+				"started_at": "2026-11-24T02:44:00.000Z",
+				"finished_at": "2026-11-24T02:46:00.000Z",
+				"seed_hash": "d343b3cb5a4113590ed662fe1d9aeafe327ce9faf4127aab6593ecf75dbd2b77",
+				"seed": "1e9a2ca8ee7f6088bcd0d7a6bdf4aa44",
+				"winning_numbers": [
+					11,
+					24,
+					32,
+					36,
+					39
+				]
+			},
+			{
+				"id": "8431f402-beda-48a6-a3f3-f8b89c1397e5",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #103",
+				"ticket_price": 2,
+				"jackpot": 5400,
+				"status": "finished",
+				"scheduled_at": "2026-11-24T14:44:00.000Z",
+				"started_at": "2026-11-24T14:44:00.000Z",
+				"finished_at": "2026-11-24T14:46:00.000Z",
+				"seed_hash": "71be4baf7a89c4d0cff7c748cb1417e00c006f8e6cdb840b657464557873f772",
+				"seed": "954b6e0c4ecb2bfee90a7434bb396b43",
+				"winning_numbers": [
+					12,
+					18,
+					31,
+					33,
+					39
+				]
+			},
+			{
+				"id": "abf519b9-080b-4e05-a526-53944488c8b1",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #104",
+				"ticket_price": 2,
+				"jackpot": 5500,
+				"status": "finished",
+				"scheduled_at": "2026-11-25T02:44:00.000Z",
+				"started_at": "2026-11-25T02:44:00.000Z",
+				"finished_at": "2026-11-25T02:46:00.000Z",
+				"seed_hash": "443307387863232230d33972df572dbea984fc7459632961289f0a97d6034052",
+				"seed": "80d275c528d56ece9bb526f9d6f5d8ac",
+				"winning_numbers": [
+					7,
+					16,
+					19,
+					32,
+					37
+				]
+			},
+			{
+				"id": "e37acd4c-fe50-442e-a503-2b391afd3ef1",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #105",
+				"ticket_price": 2,
+				"jackpot": 5100,
+				"status": "finished",
+				"scheduled_at": "2026-11-25T14:44:00.000Z",
+				"started_at": "2026-11-25T14:44:00.000Z",
+				"finished_at": "2026-11-25T14:46:00.000Z",
+				"seed_hash": "c6fbc194e23b12e09c54f794d336723a14a90bba75b696c2c9cda4725912d97d",
+				"seed": "9eff8c7165842d50917560e42ca456b8",
+				"winning_numbers": [
+					9,
+					28,
+					30,
+					39,
+					42
+				]
+			},
+			{
+				"id": "7fc16521-c911-467a-a2bf-499e59c08dd7",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #106",
+				"ticket_price": 2,
+				"jackpot": 5200,
+				"status": "finished",
+				"scheduled_at": "2026-11-26T02:44:00.000Z",
+				"started_at": "2026-11-26T02:44:00.000Z",
+				"finished_at": "2026-11-26T02:46:00.000Z",
+				"seed_hash": "94bcd1736c5f0f3d245dd125d73abee9f95d2281a477c66fdb5bbfa35c7ed18e",
+				"seed": "df1126d1a5388b8ece66536c80edbfbc",
+				"winning_numbers": [
+					15,
+					25,
+					26,
+					31,
+					32
+				]
+			},
+			{
+				"id": "e9ea18a0-bb0c-4d18-ac45-6b790af0029f",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #107",
+				"ticket_price": 2,
+				"jackpot": 5600,
+				"status": "finished",
+				"scheduled_at": "2026-11-26T14:44:00.000Z",
+				"started_at": "2026-11-26T14:44:00.000Z",
+				"finished_at": "2026-11-26T14:46:00.000Z",
+				"seed_hash": "0677abb0d42612a17e7e439ff1b1b18369f5120480b692731d12ca53ead2d1f7",
+				"seed": "cdcfb663cd569827b09afe9214e259b8",
+				"winning_numbers": [
+					16,
+					17,
+					29,
+					37,
+					38
+				]
+			},
+			{
+				"id": "babdd621-6219-4326-a58d-9316d312da9c",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #108",
+				"ticket_price": 2,
+				"jackpot": 5300,
+				"status": "finished",
+				"scheduled_at": "2026-11-27T02:44:00.000Z",
+				"started_at": "2026-11-27T02:44:00.000Z",
+				"finished_at": "2026-11-27T02:46:00.000Z",
+				"seed_hash": "416f8c0c8db4833a044318c4bc7c86a08b5ced515582ac4e0fb591d50a571df4",
+				"seed": "562b1c1f02c8c52947bf29942a4d24ec",
+				"winning_numbers": [
+					1,
+					11,
+					25,
+					31,
+					41
+				]
+			},
+			{
+				"id": "9e146fd9-aaa3-417d-a994-fc3ce4d11bad",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #109",
+				"ticket_price": 2,
+				"jackpot": 5200,
+				"status": "finished",
+				"scheduled_at": "2026-11-27T14:44:00.000Z",
+				"started_at": "2026-11-27T14:44:00.000Z",
+				"finished_at": "2026-11-27T14:46:00.000Z",
+				"seed_hash": "97165c752af9965d4597e98a5370f5b086a1c1589bed8d9574794a3b3e08494d",
+				"seed": "a548672ca831ed2f61f60f046b1e5cdd",
+				"winning_numbers": [
+					3,
+					6,
+					14,
+					18,
+					34
+				]
+			},
+			{
+				"id": "a6cb4fe7-55bf-43a4-ad82-d272eb6b678a",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #110",
+				"ticket_price": 2,
+				"jackpot": 5600,
+				"status": "finished",
+				"scheduled_at": "2026-11-28T02:44:00.000Z",
+				"started_at": "2026-11-28T02:44:00.000Z",
+				"finished_at": "2026-11-28T02:46:00.000Z",
+				"seed_hash": "e1e7701d373af07a9b941d4721f001b38d010596e65ea153831a4d9cd1d7f51c",
+				"seed": "9773742783571a89f7aafa359c51cf6a",
+				"winning_numbers": [
+					1,
+					13,
+					20,
+					22,
+					33
+				]
+			},
+			{
+				"id": "e9ef75f7-5e69-4111-aff4-fa25e51bf509",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #111",
+				"ticket_price": 2,
+				"jackpot": 5900,
+				"status": "finished",
+				"scheduled_at": "2026-11-28T14:44:00.000Z",
+				"started_at": "2026-11-28T14:44:00.000Z",
+				"finished_at": "2026-11-28T14:46:00.000Z",
+				"seed_hash": "abcefd76b0a46ca60a3a400645fb819fb40b2734bfeaaadc655732590d18754f",
+				"seed": "fd7d4d37542dd3e6cf24b45ed1ac6fad",
+				"winning_numbers": [
+					7,
+					12,
+					13,
+					27,
+					40
+				]
+			},
+			{
+				"id": "1513c771-9d8a-46c2-ae9f-e4d9ab3c91c7",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #112",
+				"ticket_price": 2,
+				"jackpot": 5100,
+				"status": "finished",
+				"scheduled_at": "2026-11-29T02:44:00.000Z",
+				"started_at": "2026-11-29T02:44:00.000Z",
+				"finished_at": "2026-11-29T02:46:00.000Z",
+				"seed_hash": "5cdd149dad19e4d98043909ddfc3a29c690e196e2baccd339156237ca76c000e",
+				"seed": "65083f8787246669e752c2fb123f7002",
+				"winning_numbers": [
+					2,
+					5,
+					13,
+					31,
+					33
+				]
+			},
+			{
+				"id": "b3871987-4ee9-4ba5-a1c7-fe3895d83d38",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #113",
+				"ticket_price": 2,
+				"jackpot": 5400,
+				"status": "cancelled",
+				"scheduled_at": "2026-11-29T14:44:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "06a64aa3c97a4a2799a448bda15bd77bf653c7de8805ba36c8ee3c55a4eb6314",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "93136c95-13bd-4e92-a92b-4e5215de6fd7",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #114",
+				"ticket_price": 2,
+				"jackpot": 5800,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T02:44:00.000Z",
+				"started_at": "2026-11-30T02:44:00.000Z",
+				"finished_at": "2026-11-30T02:46:00.000Z",
+				"seed_hash": "522d397008e77c14b0ab8e4bc9ae99ab5eab5bd8d3e27a23e518beeacbc2d42d",
+				"seed": "2d622a3bf025eb9133c0f2cffd6dd887",
+				"winning_numbers": [
+					8,
+					15,
+					21,
+					24,
+					28
+				]
+			},
+			{
+				"id": "afbd3736-d6cb-4387-a578-d2f1b6a5aeac",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #115",
+				"ticket_price": 2,
+				"jackpot": 5000,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T14:44:00.000Z",
+				"started_at": "2026-11-30T14:44:00.000Z",
+				"finished_at": "2026-11-30T14:46:00.000Z",
+				"seed_hash": "f66c6d7bb7de717448bbad3100324155dbc36683f266e05bba144ee3aee8e886",
+				"seed": "20bfedaab7d403a7a8c858a6c32f610b",
+				"winning_numbers": [
+					10,
+					12,
+					14,
+					19,
+					27
+				]
+			},
+			{
+				"id": "453e3fb8-b43d-4965-a0fb-72298da353d8",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #116",
+				"ticket_price": 2,
+				"jackpot": 5300,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T02:44:00.000Z",
+				"started_at": "2026-12-01T02:44:00.000Z",
+				"finished_at": "2026-12-01T02:46:00.000Z",
+				"seed_hash": "432117adb699db2238b09498a4a90ee59998c2c06a9b5717806f5b0e70bb2b99",
+				"seed": "75cb887587268e7e0e7d3280e5f7a7a7",
+				"winning_numbers": [
+					7,
+					16,
+					19,
+					26,
+					40
+				]
+			},
+			{
+				"id": "9419616c-bc13-46f0-ad7a-62a931245e03",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #117",
+				"ticket_price": 2,
+				"jackpot": 7900,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-01T14:44:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "57e31bd7ad94073dfeedccdfae9fd372fee63c22c706094537f1b90d4bdf3fd9",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "8edc6dc2-8a41-430c-a9d3-26e4fcbf6f2f",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #118",
+				"ticket_price": 2,
+				"jackpot": 5600,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-02T02:44:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "59a96963eff52fdb3c97095b3ada90a4f829be0b27318f80a1cf73450eb491dd",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "52aff3ef-4cac-4361-a1cc-83c0efe93702",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"game_schedule_id": "d941799f-9571-4622-a89a-b456f993f87d",
+				"name": "Mini Lotto #119",
+				"ticket_price": 2,
+				"jackpot": 6000,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-02T14:44:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "271d272ace6851bc72dc84145f86ad3cd77a5dd7d647f9d68dcec628bce186de",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "f8f2b589-53b6-441c-af8a-aac3885fc8c6",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #101",
+				"ticket_price": 1,
+				"jackpot": 1200,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T06:23:00.000Z",
+				"started_at": "2026-11-30T06:23:00.000Z",
+				"finished_at": "2026-11-30T06:25:00.000Z",
+				"seed_hash": "59412f5dd474ea34a44c8ec24c50f8faf38cc4397eb769248b3c597d9ab288e8",
+				"seed": "2c3a43935bb10948639805d27c1ae72c",
+				"winning_numbers": [
+					12,
+					13,
+					19
+				]
+			},
+			{
+				"id": "2ca2875d-3a27-47ef-a2be-d784d9d4e993",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #102",
+				"ticket_price": 1,
+				"jackpot": 1200,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T07:23:00.000Z",
+				"started_at": "2026-11-30T07:23:00.000Z",
+				"finished_at": "2026-11-30T07:25:00.000Z",
+				"seed_hash": "96e1f5fdd962f386682743845f4fa45b23b43d8110a1e336be70a68f0193f75b",
+				"seed": "0e9cc639a86c6717a1c1a3cb74dc4a20",
+				"winning_numbers": [
+					9,
+					10,
+					20
+				]
+			},
+			{
+				"id": "85e191e7-9be5-4e75-a998-f31e7f0ea084",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #103",
+				"ticket_price": 1,
+				"jackpot": 600,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T08:23:00.000Z",
+				"started_at": "2026-11-30T08:23:00.000Z",
+				"finished_at": "2026-11-30T08:25:00.000Z",
+				"seed_hash": "75182963c1042b16b922507cc73a49374245dfd528e30bbc0216dd5f9ec48298",
+				"seed": "3565d04cbbde1930696287314c21286f",
+				"winning_numbers": [
+					9,
+					14,
+					15
+				]
+			},
+			{
+				"id": "f9725d03-ab76-4ec2-a84c-5b3315c033da",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #104",
+				"ticket_price": 1,
+				"jackpot": 400,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T09:23:00.000Z",
+				"started_at": "2026-11-30T09:23:00.000Z",
+				"finished_at": "2026-11-30T09:25:00.000Z",
+				"seed_hash": "e66fbe5fbe60336f3521b9d057bc56ad72e3576aac0c48be4b9e3a588ed48057",
+				"seed": "1d782a7dde209b2af1f0e106a713ddb9",
+				"winning_numbers": [
+					4,
+					8,
+					20
+				]
+			},
+			{
+				"id": "64ae2d8d-8e60-438f-a3e3-5aa1ded94999",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #105",
+				"ticket_price": 1,
+				"jackpot": 600,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T10:23:00.000Z",
+				"started_at": "2026-11-30T10:23:00.000Z",
+				"finished_at": "2026-11-30T10:25:00.000Z",
+				"seed_hash": "f86d8dcbd36b1cbcbfd399388d08a7f862155d7f57e2f75c7379893d65c8eaf5",
+				"seed": "ecf37650097e5e1af865ac3873af766d",
+				"winning_numbers": [
+					6,
+					14,
+					16
+				]
+			},
+			{
+				"id": "e472dd36-609e-46ee-a494-69d199b5322a",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #106",
+				"ticket_price": 1,
+				"jackpot": 600,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T11:23:00.000Z",
+				"started_at": "2026-11-30T11:23:00.000Z",
+				"finished_at": "2026-11-30T11:25:00.000Z",
+				"seed_hash": "062d432c6cc66846dcdf29e48a1dc13788c00179adad115d19ae65e4521a8909",
+				"seed": "8a745190f7e717e6d7acaf18ccfa5528",
+				"winning_numbers": [
+					4,
+					10,
+					17
+				]
+			},
+			{
+				"id": "4b6c7267-dc2d-4e0f-a116-b5936ca0412c",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #107",
+				"ticket_price": 1,
+				"jackpot": 1000,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T12:23:00.000Z",
+				"started_at": "2026-11-30T12:23:00.000Z",
+				"finished_at": "2026-11-30T12:25:00.000Z",
+				"seed_hash": "31aa56e9b77a5e1c387e534789b4c92e2d41a22bb36394a0bfcda90630810136",
+				"seed": "4352aee0d73955a20657de53893b44dc",
+				"winning_numbers": [
+					2,
+					5,
+					20
+				]
+			},
+			{
+				"id": "fcb1dcf2-b1eb-4728-a319-b97d28b41899",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #108",
+				"ticket_price": 1,
+				"jackpot": 600,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T13:23:00.000Z",
+				"started_at": "2026-11-30T13:23:00.000Z",
+				"finished_at": "2026-11-30T13:25:00.000Z",
+				"seed_hash": "bf23246cd99e5072604726015806e2992d76b58bef158be3afa4e9d44827b140",
+				"seed": "0143695826e939e02e761b85e6253089",
+				"winning_numbers": [
+					1,
+					8,
+					20
+				]
+			},
+			{
+				"id": "8fe6f5f2-3869-4474-a384-d94a1ec97145",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #109",
+				"ticket_price": 1,
+				"jackpot": 600,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T14:23:00.000Z",
+				"started_at": "2026-11-30T14:23:00.000Z",
+				"finished_at": "2026-11-30T14:25:00.000Z",
+				"seed_hash": "0ea8b30d2fa929c14cc24c86de53740e755a5d5afc7c55d853dd0204b188dce2",
+				"seed": "886a4f972d647e4bfc67d9203e7471d4",
+				"winning_numbers": [
+					1,
+					2,
+					16
+				]
+			},
+			{
+				"id": "246c3575-a8f0-49b0-a442-8bb4f4e86ae1",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #110",
+				"ticket_price": 1,
+				"jackpot": 900,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T15:23:00.000Z",
+				"started_at": "2026-11-30T15:23:00.000Z",
+				"finished_at": "2026-11-30T15:25:00.000Z",
+				"seed_hash": "17ad74467173b9c1b8ff7cad19e7768f303749bf5b8bb1fa7f42c5a4ad43579e",
+				"seed": "2562c7468af718c105943f330e4a1559",
+				"winning_numbers": [
+					4,
+					15,
+					18
+				]
+			},
+			{
+				"id": "724fef9d-9e1b-4b8c-a900-4e623b70da27",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #111",
+				"ticket_price": 1,
+				"jackpot": 1200,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T16:23:00.000Z",
+				"started_at": "2026-11-30T16:23:00.000Z",
+				"finished_at": "2026-11-30T16:25:00.000Z",
+				"seed_hash": "5751d634198c619bea8fbb1ae3a87d1002feb073ad59783a33cd0b7052970429",
+				"seed": "55fe3cdd10bd7b320df939e0b249fdd4",
+				"winning_numbers": [
+					7,
+					9,
+					18
+				]
+			},
+			{
+				"id": "ac3959de-c01e-4b5a-a86d-5e57f4f59d40",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #112",
+				"ticket_price": 1,
+				"jackpot": 1200,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T17:23:00.000Z",
+				"started_at": "2026-11-30T17:23:00.000Z",
+				"finished_at": "2026-11-30T17:25:00.000Z",
+				"seed_hash": "dfac0b361b9382132612c5dee6b632f3f4d5c82ddf28d7b7085b070cf924f32b",
+				"seed": "cc0cff253053c1c12906c55038e197e6",
+				"winning_numbers": [
+					4,
+					8,
+					15
+				]
+			},
+			{
+				"id": "ba3d768b-a25f-45aa-a457-1184fb5ba6e4",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #113",
+				"ticket_price": 1,
+				"jackpot": 1000,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T18:23:00.000Z",
+				"started_at": "2026-11-30T18:23:00.000Z",
+				"finished_at": "2026-11-30T18:25:00.000Z",
+				"seed_hash": "48fbc2249d40cf8c59b8d63919fc6fb9aa45493db7674ce349fb758da983dc78",
+				"seed": "6cc97c8bf3dc39e57f4c19366459c854",
+				"winning_numbers": [
+					8,
+					13,
+					16
+				]
+			},
+			{
+				"id": "92dcd31a-ed47-4773-acc6-925f9cd22c77",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #114",
+				"ticket_price": 1,
+				"jackpot": 1200,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T19:23:00.000Z",
+				"started_at": "2026-11-30T19:23:00.000Z",
+				"finished_at": "2026-11-30T19:25:00.000Z",
+				"seed_hash": "efda925f0ab0ac5b5d471e8dc77dd1890b2f10a61f001768c9cd9d2790f39a7f",
+				"seed": "05572589ac503b93872e94f6b4d0cca0",
+				"winning_numbers": [
+					2,
+					10,
+					12
+				]
+			},
+			{
+				"id": "55daf6c9-5a74-408e-ace9-19d90656227b",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #115",
+				"ticket_price": 1,
+				"jackpot": 300,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T20:23:00.000Z",
+				"started_at": "2026-11-30T20:23:00.000Z",
+				"finished_at": "2026-11-30T20:25:00.000Z",
+				"seed_hash": "1623ed09853b30c4e71ffa4cc4844a6527b0152c756293697e844742efc74fe9",
+				"seed": "05e3b4da014128fc5a12514abdef15e0",
+				"winning_numbers": [
+					6,
+					11,
+					13
+				]
+			},
+			{
+				"id": "6ca0cf2e-5d42-4b20-ae1a-ce3d08129572",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #116",
+				"ticket_price": 1,
+				"jackpot": 1200,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T21:23:00.000Z",
+				"started_at": "2026-11-30T21:23:00.000Z",
+				"finished_at": "2026-11-30T21:25:00.000Z",
+				"seed_hash": "b6ecf61ae6610538d52799a4926a50c60c55ebd06786a44c219fe9ee83aca9e8",
+				"seed": "a16c6ffb2e75e9a2ff1e45a24e0c451f",
+				"winning_numbers": [
+					1,
+					11,
+					18
+				]
+			},
+			{
+				"id": "5deb0faf-41a1-41df-aa7a-7ef12d07e192",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #117",
+				"ticket_price": 1,
+				"jackpot": 1000,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T22:23:00.000Z",
+				"started_at": "2026-11-30T22:23:00.000Z",
+				"finished_at": "2026-11-30T22:25:00.000Z",
+				"seed_hash": "7caf337b81b47d13ab4decdf4ed4c4d095116f6e537c65318de1b4b787dacc79",
+				"seed": "693263e86dbba6d640e32377dbe0f24a",
+				"winning_numbers": [
+					5,
+					9,
+					20
+				]
+			},
+			{
+				"id": "4291214f-01d1-43b6-a5f8-b88c77575ae2",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #118",
+				"ticket_price": 1,
+				"jackpot": 1000,
+				"status": "finished",
+				"scheduled_at": "2026-11-30T23:23:00.000Z",
+				"started_at": "2026-11-30T23:23:00.000Z",
+				"finished_at": "2026-11-30T23:25:00.000Z",
+				"seed_hash": "78ef233945a5ef5c4d36e289604b878dc3d082a4de2d4c95123fb86718de233d",
+				"seed": "a5f1709955a47be51f802edf8a66cae3",
+				"winning_numbers": [
+					9,
+					13,
+					16
+				]
+			},
+			{
+				"id": "e50af19f-b6c3-456f-a1a1-74c33da3af8f",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #119",
+				"ticket_price": 1,
+				"jackpot": 700,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T00:23:00.000Z",
+				"started_at": "2026-12-01T00:23:00.000Z",
+				"finished_at": "2026-12-01T00:25:00.000Z",
+				"seed_hash": "205dcbbd9ae63a58c186d6c2b425ecbb4ee9f281dd49692603113f9ec4a39c66",
+				"seed": "d4c95cf7458414a69981ac483122960c",
+				"winning_numbers": [
+					9,
+					12,
+					20
+				]
+			},
+			{
+				"id": "21500ccc-8b07-4562-a9e3-854e07fed9e1",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #120",
+				"ticket_price": 1,
+				"jackpot": 400,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T01:23:00.000Z",
+				"started_at": "2026-12-01T01:23:00.000Z",
+				"finished_at": "2026-12-01T01:25:00.000Z",
+				"seed_hash": "fb1d52a8fa5bd7e74872d86128f78ef377cde88feaf9f2858f31dca6b3218ca2",
+				"seed": "8287bbcba87e705cc217beb8fe1b8124",
+				"winning_numbers": [
+					4,
+					6,
+					18
+				]
+			},
+			{
+				"id": "d30c33f9-adbe-4ffa-a990-ed00394faf5d",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #121",
+				"ticket_price": 1,
+				"jackpot": 1000,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T02:23:00.000Z",
+				"started_at": "2026-12-01T02:23:00.000Z",
+				"finished_at": "2026-12-01T02:25:00.000Z",
+				"seed_hash": "95e00f6c66e6f1108f40e999a1157f1802d8f5863f8b5a55b485da2713fa85fe",
+				"seed": "13f28b01495450a61472b9b5244c52ef",
+				"winning_numbers": [
+					1,
+					5,
+					19
+				]
+			},
+			{
+				"id": "4e3b3082-e2e3-426e-aa30-e6e42e081c30",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #122",
+				"ticket_price": 1,
+				"jackpot": 1300,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T03:23:00.000Z",
+				"started_at": "2026-12-01T03:23:00.000Z",
+				"finished_at": "2026-12-01T03:25:00.000Z",
+				"seed_hash": "5592c982fb419c4df5c06da1d000b8d2f21efb022179275e885cf217bad52fbf",
+				"seed": "4a87836d7dc13e1cd91fe81a606ee335",
+				"winning_numbers": [
+					2,
+					7,
+					15
+				]
+			},
+			{
+				"id": "02183b09-8edc-4010-ad1c-b08e6936b191",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #123",
+				"ticket_price": 1,
+				"jackpot": 900,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T04:23:00.000Z",
+				"started_at": "2026-12-01T04:23:00.000Z",
+				"finished_at": "2026-12-01T04:25:00.000Z",
+				"seed_hash": "5d6b69057080f924cfa9c017628403b5a44f5ec8c7a10dfb24466bd477c9a191",
+				"seed": "619539d995e8294f00e8070daa9cc8f4",
+				"winning_numbers": [
+					4,
+					14,
+					16
+				]
+			},
+			{
+				"id": "493f3be7-0175-457a-aa61-a8cae6738041",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #124",
+				"ticket_price": 1,
+				"jackpot": 700,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T05:23:00.000Z",
+				"started_at": "2026-12-01T05:23:00.000Z",
+				"finished_at": "2026-12-01T05:25:00.000Z",
+				"seed_hash": "98316db399aec9e935d153c52b67042bfd450aa25f480ffef5964d4336866de8",
+				"seed": "b4c47ee582fdbe67d39a8960ea1720b5",
+				"winning_numbers": [
+					2,
+					3,
+					19
+				]
+			},
+			{
+				"id": "84145b72-9be6-42d2-afcb-378be311dbcf",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #125",
+				"ticket_price": 1,
+				"jackpot": 400,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T06:23:00.000Z",
+				"started_at": "2026-12-01T06:23:00.000Z",
+				"finished_at": "2026-12-01T06:25:00.000Z",
+				"seed_hash": "4e8d996b758a7ceaf742fbf8a2c72a80d4c9daa407fccd82e852c9c3c9119d93",
+				"seed": "52e1424b755bd20a68919c337107724e",
+				"winning_numbers": [
+					1,
+					6,
+					13
+				]
+			},
+			{
+				"id": "2237c162-00a0-4285-af23-6fb197c0c54a",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #126",
+				"ticket_price": 1,
+				"jackpot": 1000,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T07:23:00.000Z",
+				"started_at": "2026-12-01T07:23:00.000Z",
+				"finished_at": "2026-12-01T07:25:00.000Z",
+				"seed_hash": "db5c92fef7a8fd87a4f807a87931f2e97842b23497a065a7f1c335103ce88b52",
+				"seed": "7c9785e16888b147287f7259799cf0b1",
+				"winning_numbers": [
+					6,
+					16,
+					19
+				]
+			},
+			{
+				"id": "bab6322d-3aa6-48d7-a5b0-6f83ca26fc42",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #127",
+				"ticket_price": 1,
+				"jackpot": 1200,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T08:23:00.000Z",
+				"started_at": "2026-12-01T08:23:00.000Z",
+				"finished_at": "2026-12-01T08:25:00.000Z",
+				"seed_hash": "3f1d3fe047754efc1ef3335b226388603ba256855e2bf4acc15d74ebe4f237e6",
+				"seed": "ed571dfadff027cba1f22d9c59e97a70",
+				"winning_numbers": [
+					6,
+					12,
+					15
+				]
+			},
+			{
+				"id": "c81245b4-a211-414a-a9c5-6349b45ffcc3",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #128",
+				"ticket_price": 1,
+				"jackpot": 1000,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T09:23:00.000Z",
+				"started_at": "2026-12-01T09:23:00.000Z",
+				"finished_at": "2026-12-01T09:25:00.000Z",
+				"seed_hash": "7455d1301ea2cd6d7d924ab865399484f86146bf0e25d25a10b8485e3deaa5e8",
+				"seed": "09e2f5584705d53a78591b50cf9e4459",
+				"winning_numbers": [
+					5,
+					6,
+					19
+				]
+			},
+			{
+				"id": "3b84d97f-35f3-47c8-a5da-508cb4529743",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #129",
+				"ticket_price": 1,
+				"jackpot": 600,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T10:23:00.000Z",
+				"started_at": "2026-12-01T10:23:00.000Z",
+				"finished_at": "2026-12-01T10:25:00.000Z",
+				"seed_hash": "4201893384d08acd5f08ed59f9c496a9eabc65b9d0e1678ec69be5bc86f0e558",
+				"seed": "da9523e9d91ac155433d8b54f5dd0d9f",
+				"winning_numbers": [
+					2,
+					5,
+					10
+				]
+			},
+			{
+				"id": "f7b0b1c6-1748-41e3-a63f-dcf66c8799cc",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #130",
+				"ticket_price": 1,
+				"jackpot": 400,
+				"status": "finished",
+				"scheduled_at": "2026-12-01T11:23:00.000Z",
+				"started_at": "2026-12-01T11:23:00.000Z",
+				"finished_at": "2026-12-01T11:25:00.000Z",
+				"seed_hash": "3ec099f929375b957c47ef270c34977f87361760da63c36c11434b1672f7a51d",
+				"seed": "97e82ef49694dfbc3d78ff4ed71dceab",
+				"winning_numbers": [
+					4,
+					6,
+					10
+				]
+			},
+			{
+				"id": "992968ce-81e2-42ab-a98e-717af875fcb3",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #131",
+				"ticket_price": 1,
+				"jackpot": 3700,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-01T12:23:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "2bc9869678a331ab760252b7853ec3bd167d8b7a46bdf60c62fc85b1eaed5363",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "b0ca3c0c-d50a-4b49-a06c-d17df50b52e5",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #132",
+				"ticket_price": 1,
+				"jackpot": 400,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-01T13:23:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "e14a7fb957c298319b4d02dd21bb9b855a14a7b34436ae01638616c8b6846424",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "fe1a4f57-60f4-46c7-aa85-fb7d5721147c",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"game_schedule_id": "7c7372b1-715b-48af-a28d-a2a292cbdd7e",
+				"name": "Szybka Trójka #133",
+				"ticket_price": 1,
+				"jackpot": 1300,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-01T14:23:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "ddb34d9bef9f32895f8eccce863ecad3f26e6050ee2cb62acef31d2e583dcc94",
+				"seed": null,
+				"winning_numbers": null
+			},
+			{
+				"id": "0e5a2ec5-63b5-43d4-a773-a236796cfd58",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"game_schedule_id": "2773acbf-c44b-4a81-afd9-fdf7a355ae9f",
+				"name": "Super 7 #101",
+				"ticket_price": 4,
+				"jackpot": 40500,
+				"status": "finished",
+				"scheduled_at": "2026-09-30T19:14:00.000Z",
+				"started_at": "2026-09-30T19:14:00.000Z",
+				"finished_at": "2026-09-30T19:16:00.000Z",
+				"seed_hash": "5b4f36017b06943af23d748926bc9760363df52bae60fc5eb4fdc3ab98fdfdc8",
+				"seed": "e01e981d85e893fce50314766a3b1218",
+				"winning_numbers": [
+					8,
+					10,
+					12,
+					20,
+					22,
+					24,
+					29
+				]
+			},
+			{
+				"id": "01a99001-623b-4178-a0f1-099bab46e28e",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"game_schedule_id": "2773acbf-c44b-4a81-afd9-fdf7a355ae9f",
+				"name": "Super 7 #102",
+				"ticket_price": 4,
+				"jackpot": 40900,
+				"status": "finished",
+				"scheduled_at": "2026-10-07T19:14:00.000Z",
+				"started_at": "2026-10-07T19:14:00.000Z",
+				"finished_at": "2026-10-07T19:16:00.000Z",
+				"seed_hash": "c90ad409f7d7367756a0e42b64b7fb34403ffb6df9bedff1a5e3e94655f2ee47",
+				"seed": "89afbd45bc2558d8a572c2702eb7cb80",
+				"winning_numbers": [
+					1,
+					11,
+					13,
+					14,
+					24,
+					26,
+					27
+				]
+			},
+			{
+				"id": "9765c6f5-c840-41ab-a3f4-e354dcf63947",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"game_schedule_id": "2773acbf-c44b-4a81-afd9-fdf7a355ae9f",
+				"name": "Super 7 #103",
+				"ticket_price": 4,
+				"jackpot": 40300,
+				"status": "finished",
+				"scheduled_at": "2026-10-14T19:14:00.000Z",
+				"started_at": "2026-10-14T19:14:00.000Z",
+				"finished_at": "2026-10-14T19:16:00.000Z",
+				"seed_hash": "2c32a28de31d2063d3edd1782f026a35a138cbeee2d908037b47fac1518d691f",
+				"seed": "5a89dfe4d9254394ce7507c5badd5ef2",
+				"winning_numbers": [
+					14,
+					16,
+					19,
+					21,
+					24,
+					32,
+					34
+				]
+			},
+			{
+				"id": "3b5f0bc5-7117-48c0-a944-7b5e336f2049",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"game_schedule_id": "2773acbf-c44b-4a81-afd9-fdf7a355ae9f",
+				"name": "Super 7 #104",
+				"ticket_price": 4,
+				"jackpot": 40500,
+				"status": "finished",
+				"scheduled_at": "2026-10-21T19:14:00.000Z",
+				"started_at": "2026-10-21T19:14:00.000Z",
+				"finished_at": "2026-10-21T19:16:00.000Z",
+				"seed_hash": "851bb428c7b7da5358118d1d4bc04b54ba1ba4184fe26439948f84980f353a98",
+				"seed": "a017aaae5bab696449e6a31040ac0bcf",
+				"winning_numbers": [
+					8,
+					11,
+					19,
+					26,
+					31,
+					34,
+					35
+				]
+			},
+			{
+				"id": "dc1b825b-9917-44a1-a3da-2ab6e7dc1ded",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"game_schedule_id": "2773acbf-c44b-4a81-afd9-fdf7a355ae9f",
+				"name": "Super 7 #105",
+				"ticket_price": 4,
+				"jackpot": 40100,
+				"status": "finished",
+				"scheduled_at": "2026-10-28T19:14:00.000Z",
+				"started_at": "2026-10-28T19:14:00.000Z",
+				"finished_at": "2026-10-28T19:16:00.000Z",
+				"seed_hash": "62d00d4265f66c4f4049a22cd31b364b20f2bbc47730fd5922066d382fc32bd8",
+				"seed": "b59b92d7d29d39fb522a2d322e85323f",
+				"winning_numbers": [
+					1,
+					3,
+					5,
+					6,
+					17,
+					24,
+					31
+				]
+			},
+			{
+				"id": "e517ea5b-5b32-4466-ab3b-4aa0e4b1d57f",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"game_schedule_id": "2773acbf-c44b-4a81-afd9-fdf7a355ae9f",
+				"name": "Super 7 #106",
+				"ticket_price": 4,
+				"jackpot": 40900,
+				"status": "finished",
+				"scheduled_at": "2026-11-04T19:14:00.000Z",
+				"started_at": "2026-11-04T19:14:00.000Z",
+				"finished_at": "2026-11-04T19:16:00.000Z",
+				"seed_hash": "17cae422c8655843f5590c8149f7942ab5059fcfca86f13eafcb24c7bd7d206f",
+				"seed": "ff9bdc5d0e7a25791fa0eaf5db5ab543",
+				"winning_numbers": [
+					2,
+					3,
+					5,
+					20,
+					22,
+					23,
+					30
+				]
+			},
+			{
+				"id": "61187c22-d85a-401a-a53c-1a2007650c14",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"game_schedule_id": null,
+				"name": "Sylwestrowe Losowanie",
+				"ticket_price": 5,
+				"jackpot": 100000,
+				"status": "scheduled",
+				"scheduled_at": "2026-12-31T23:00:00.000Z",
+				"started_at": null,
+				"finished_at": null,
+				"seed_hash": "5a45ad21680da6e18df850b6ef26de59eedeb4959d86ad64a4af4bc3fe8b7dbc",
+				"seed": null,
+				"winning_numbers": null
+			}
+		]
+	},
+	"betting": {
+		"coupons": [
+			{
+				"id": "bcb7aa7d-8942-43d9-a913-8f55c317a10f",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "d3a61f7a-13f1-42c0-acad-efead46b9138",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					2,
+					4,
+					7,
+					12,
+					25,
+					37
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-16T20:24:00.000Z"
+			},
+			{
+				"id": "4f0638d4-f926-4149-af9a-97c5be981adf",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "d3a61f7a-13f1-42c0-acad-efead46b9138",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					11,
+					27,
+					28,
+					30,
+					31,
+					41
+				],
+				"is_quick_pick": true,
+				"price": 3,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-16T20:41:00.000Z"
+			},
+			{
+				"id": "0440780a-04d0-49b0-acff-f0c54c4ac70b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "0af15fbb-2e90-4a91-a602-112795ab979d",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					1,
+					3,
+					5,
+					7,
+					10,
+					13
+				],
+				"is_quick_pick": true,
+				"price": 3,
+				"status": "won",
+				"hits": 4,
+				"points_won": 100,
+				"created_at": "2026-11-18T20:35:00.000Z"
+			},
+			{
+				"id": "d630d559-daa8-47c3-a392-2d79cd613af7",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "0af15fbb-2e90-4a91-a602-112795ab979d",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					5,
+					12,
+					24,
+					32,
+					46,
+					48
+				],
+				"is_quick_pick": true,
+				"price": 3,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-18T20:23:00.000Z"
+			},
+			{
+				"id": "f930fe15-8743-4d2e-ae0b-9b837657f1b3",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "14fc69e5-6326-4995-aa1c-670f8a541704",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					6,
+					10,
+					22,
+					28,
+					34,
+					47
+				],
+				"is_quick_pick": true,
+				"price": 3,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-21T20:14:00.000Z"
+			},
+			{
+				"id": "330828da-b779-4b36-ac05-32ba8566cf93",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "14fc69e5-6326-4995-aa1c-670f8a541704",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					16,
+					17,
+					28,
+					30,
+					33,
+					49
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-21T20:29:00.000Z"
+			},
+			{
+				"id": "43240a77-c29e-4b35-ab5f-91a9ef359002",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "25ee575f-1a29-471b-ade4-d51372905de4",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					8,
+					9,
+					17,
+					29,
+					35,
+					44
+				],
+				"is_quick_pick": true,
+				"price": 3,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-22T20:16:00.000Z"
+			},
+			{
+				"id": "44062231-ec25-49a2-ab47-28bbf3b12c2c",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "25ee575f-1a29-471b-ade4-d51372905de4",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					1,
+					8,
+					20,
+					21,
+					27,
+					31
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-22T20:18:00.000Z"
+			},
+			{
+				"id": "83cc0b48-6157-4e5f-a4f5-e7357fdb7fbb",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "8431f402-beda-48a6-a3f3-f8b89c1397e5",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					20,
+					30,
+					33,
+					36,
+					37
+				],
+				"is_quick_pick": false,
+				"price": 2,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-24T14:14:00.000Z"
+			},
+			{
+				"id": "85ae4474-b49a-4769-a114-085821356dae",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "8431f402-beda-48a6-a3f3-f8b89c1397e5",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					7,
+					12,
+					14,
+					18,
+					31
+				],
+				"is_quick_pick": true,
+				"price": 2,
+				"status": "won",
+				"hits": 3,
+				"points_won": 15,
+				"created_at": "2026-11-24T14:29:00.000Z"
+			},
+			{
+				"id": "2dbea129-e47b-4f7b-a5e9-50678e767775",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "abf519b9-080b-4e05-a526-53944488c8b1",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					19,
+					25,
+					31,
+					32,
+					36
+				],
+				"is_quick_pick": true,
+				"price": 2,
+				"status": "lost",
+				"hits": 2,
+				"points_won": 0,
+				"created_at": "2026-11-25T02:33:00.000Z"
+			},
+			{
+				"id": "d80dc026-bb82-4cfa-a612-12676f104c2c",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "e9ea18a0-bb0c-4d18-ac45-6b790af0029f",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					8,
+					27,
+					34,
+					36,
+					41
+				],
+				"is_quick_pick": false,
+				"price": 2,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-26T14:12:00.000Z"
+			},
+			{
+				"id": "8a5986f2-f60e-4006-adce-033c766c2258",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "0d95e0b2-d4dc-4f38-a486-35727d49f6ba",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					4,
+					9,
+					11,
+					24,
+					32,
+					35
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "refunded",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-11-27T20:40:00.000Z"
+			},
+			{
+				"id": "c743373c-30ac-4b2f-ac9d-3f2b12935c2c",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "0d95e0b2-d4dc-4f38-a486-35727d49f6ba",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					1,
+					18,
+					29,
+					31,
+					40,
+					46
+				],
+				"is_quick_pick": true,
+				"price": 3,
+				"status": "refunded",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-11-27T20:45:00.000Z"
+			},
+			{
+				"id": "0da02ada-781e-418b-aad7-6571392d30e7",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "b3871987-4ee9-4ba5-a1c7-fe3895d83d38",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					16,
+					21,
+					24,
+					32,
+					39
+				],
+				"is_quick_pick": true,
+				"price": 2,
+				"status": "refunded",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-11-29T14:28:00.000Z"
+			},
+			{
+				"id": "66cac291-ec97-49ed-a4d6-96277f5cb312",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "b3871987-4ee9-4ba5-a1c7-fe3895d83d38",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					3,
+					6,
+					9,
+					37,
+					39
+				],
+				"is_quick_pick": false,
+				"price": 2,
+				"status": "refunded",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-11-29T14:09:00.000Z"
+			},
+			{
+				"id": "bd9c2201-f809-4101-a89a-da40274a906d",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "85e191e7-9be5-4e75-a998-f31e7f0ea084",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					1,
+					18,
+					19
+				],
+				"is_quick_pick": true,
+				"price": 1,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-30T07:48:00.000Z"
+			},
+			{
+				"id": "5fa7a50c-39b8-4c76-a49a-1524fe78c264",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "64ae2d8d-8e60-438f-a3e3-5aa1ded94999",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					6,
+					10,
+					20
+				],
+				"is_quick_pick": false,
+				"price": 1,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-30T10:18:00.000Z"
+			},
+			{
+				"id": "3bf91863-9eac-4243-a315-fde2e5bb44ca",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "4b6c7267-dc2d-4e0f-a116-b5936ca0412c",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					1,
+					2,
+					5
+				],
+				"is_quick_pick": true,
+				"price": 1,
+				"status": "won",
+				"hits": 2,
+				"points_won": 5,
+				"created_at": "2026-11-30T12:09:00.000Z"
+			},
+			{
+				"id": "113589eb-94f7-469c-a71f-e542b64bbfbd",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "246c3575-a8f0-49b0-a442-8bb4f4e86ae1",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					10,
+					13,
+					15
+				],
+				"is_quick_pick": true,
+				"price": 1,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-30T14:59:00.000Z"
+			},
+			{
+				"id": "bf68dd4d-3b8e-4f0f-ae72-5c2ddf5f1783",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "724fef9d-9e1b-4b8c-a900-4e623b70da27",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					11,
+					17,
+					19
+				],
+				"is_quick_pick": false,
+				"price": 1,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-30T16:05:00.000Z"
+			},
+			{
+				"id": "30580d63-c180-4028-a923-f4eb1520e09f",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "724fef9d-9e1b-4b8c-a900-4e623b70da27",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					4,
+					15,
+					18
+				],
+				"is_quick_pick": false,
+				"price": 1,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-30T16:20:00.000Z"
+			},
+			{
+				"id": "1a4337ec-c9f9-4f02-a778-16eea2648fb9",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "66453ce1-4cab-4c59-a9fc-72bac2c2f2ee",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					2,
+					11,
+					14,
+					15,
+					32,
+					43
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-11-30T20:17:00.000Z"
+			},
+			{
+				"id": "897ade66-fd7b-4e9a-ab1e-89e5521c8e2b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "66453ce1-4cab-4c59-a9fc-72bac2c2f2ee",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					1,
+					7,
+					11,
+					27,
+					31,
+					49
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-11-30T20:12:00.000Z"
+			},
+			{
+				"id": "c3cf5110-dd41-44a6-aebe-60fbd622f8d7",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "4e3b3082-e2e3-426e-aa30-e6e42e081c30",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					1,
+					2,
+					7
+				],
+				"is_quick_pick": true,
+				"price": 1,
+				"status": "won",
+				"hits": 2,
+				"points_won": 5,
+				"created_at": "2026-12-01T03:10:00.000Z"
+			},
+			{
+				"id": "2746ec68-1451-4543-a413-1ac4180871cc",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "4e3b3082-e2e3-426e-aa30-e6e42e081c30",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					3,
+					10,
+					16
+				],
+				"is_quick_pick": true,
+				"price": 1,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-12-01T03:00:00.000Z"
+			},
+			{
+				"id": "541c8cd9-5186-43cd-a161-0f928b4b092a",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "02183b09-8edc-4010-ad1c-b08e6936b191",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					7,
+					10,
+					19
+				],
+				"is_quick_pick": false,
+				"price": 1,
+				"status": "lost",
+				"hits": 0,
+				"points_won": 0,
+				"created_at": "2026-12-01T04:20:00.000Z"
+			},
+			{
+				"id": "29015cdc-c2cb-488d-ae75-e722c3210e53",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "02183b09-8edc-4010-ad1c-b08e6936b191",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					4,
+					18,
+					19
+				],
+				"is_quick_pick": false,
+				"price": 1,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-12-01T03:53:00.000Z"
+			},
+			{
+				"id": "04fd9834-7ae2-43b1-a91b-c4fdc138af70",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "2237c162-00a0-4285-af23-6fb197c0c54a",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					7,
+					14,
+					16
+				],
+				"is_quick_pick": false,
+				"price": 1,
+				"status": "lost",
+				"hits": 1,
+				"points_won": 0,
+				"created_at": "2026-12-01T07:08:00.000Z"
+			},
+			{
+				"id": "e4c41062-f83a-4d0e-a879-1fcd262080ab",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "b0ca3c0c-d50a-4b49-a06c-d17df50b52e5",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					3,
+					7,
+					16
+				],
+				"is_quick_pick": false,
+				"price": 1,
+				"status": "active",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-12-01T13:03:00.000Z"
+			},
+			{
+				"id": "3b560608-c28c-4053-a5f7-e47fabd06acd",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "fe1a4f57-60f4-46c7-aa85-fb7d5721147c",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"numbers": [
+					1,
+					7,
+					9
+				],
+				"is_quick_pick": true,
+				"price": 1,
+				"status": "active",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-12-01T14:02:00.000Z"
+			},
+			{
+				"id": "8458a6a1-3831-4f57-ada0-ea66fa16ba97",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "9419616c-bc13-46f0-ad7a-62a931245e03",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					1,
+					9,
+					19,
+					36,
+					40
+				],
+				"is_quick_pick": true,
+				"price": 2,
+				"status": "active",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-12-01T14:11:00.000Z"
+			},
+			{
+				"id": "d2adaff5-e060-4774-ac69-174ad0dfe97b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "5a51f623-5091-4419-a96b-110fe49abadc",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					2,
+					16,
+					19,
+					22,
+					33,
+					47
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "active",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-12-01T20:42:00.000Z"
+			},
+			{
+				"id": "9cc1d2ee-47b7-4d31-a84c-ba109c21cd76",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "52aff3ef-4cac-4361-a1cc-83c0efe93702",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"numbers": [
+					6,
+					9,
+					24,
+					26,
+					35
+				],
+				"is_quick_pick": true,
+				"price": 2,
+				"status": "active",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-12-02T14:10:00.000Z"
+			},
+			{
+				"id": "4db5f790-cf54-4e91-ada0-877207635786",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"game_id": "956c0e3e-e7f9-4e87-a5a5-d6c2a878f14f",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"numbers": [
+					16,
+					19,
+					24,
+					37,
+					47,
+					48
+				],
+				"is_quick_pick": false,
+				"price": 3,
+				"status": "active",
+				"hits": null,
+				"points_won": null,
+				"created_at": "2026-12-02T20:28:00.000Z"
+			}
+		]
+	},
+	"wallet": {
+		"wallets": [
+			{
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"balance": 1314,
+				"total_won": 125,
+				"updated_at": "2026-12-02T20:28:00.000Z"
+			},
+			{
+				"user_id": "134ad24e-9980-4ca1-a119-7065657dbf5e",
+				"balance": 405,
+				"total_won": 921,
+				"updated_at": "2026-11-23T04:00:00.000Z"
+			},
+			{
+				"user_id": "24b299d7-67a9-49b1-af4b-2e634067c8ad",
+				"balance": 284,
+				"total_won": 3159,
+				"updated_at": "2026-11-27T11:00:00.000Z"
+			},
+			{
+				"user_id": "39201609-d980-4efb-a8f4-1f440309a429",
+				"balance": 3084,
+				"total_won": 1212,
+				"updated_at": "2026-12-01T02:00:00.000Z"
+			},
+			{
+				"user_id": "523d9e31-5b8a-4bee-a9be-392d0cffd8b3",
+				"balance": 1672,
+				"total_won": 3691,
+				"updated_at": "2026-11-27T09:00:00.000Z"
+			},
+			{
+				"user_id": "40ca0979-0c31-457a-a9b4-68903f6cd580",
+				"balance": 454,
+				"total_won": 3966,
+				"updated_at": "2026-11-25T09:00:00.000Z"
+			},
+			{
+				"user_id": "c17d3a58-3c65-4a54-a6f6-cd42c532cf2a",
+				"balance": 1084,
+				"total_won": 4051,
+				"updated_at": "2026-12-01T06:00:00.000Z"
+			},
+			{
+				"user_id": "ab1cce36-e215-4608-a0fd-3d52c1038688",
+				"balance": 578,
+				"total_won": 2636,
+				"updated_at": "2026-11-29T12:00:00.000Z"
+			},
+			{
+				"user_id": "a6e3db59-4a11-415c-a0cd-27d518202c88",
+				"balance": 2773,
+				"total_won": 1485,
+				"updated_at": "2026-11-30T03:00:00.000Z"
+			},
+			{
+				"user_id": "b762295c-91f4-449f-ab04-28a73708b18a",
+				"balance": 1808,
+				"total_won": 2614,
+				"updated_at": "2026-12-01T11:00:00.000Z"
+			},
+			{
+				"user_id": "e62b8bcc-21d7-4f37-a1ab-f477863b0bd4",
+				"balance": 2631,
+				"total_won": 2421,
+				"updated_at": "2026-12-01T11:00:00.000Z"
+			},
+			{
+				"user_id": "13ca05f7-945e-4659-a51d-a6abfd2eddac",
+				"balance": 2148,
+				"total_won": 1478,
+				"updated_at": "2026-11-26T20:00:00.000Z"
+			},
+			{
+				"user_id": "df3c6ecc-3336-4d23-aa18-315cbb3fc6d6",
+				"balance": 1334,
+				"total_won": 1328,
+				"updated_at": "2026-11-25T21:00:00.000Z"
+			},
+			{
+				"user_id": "e0b4341c-457b-49b6-af43-815ace7f5bae",
+				"balance": 323,
+				"total_won": 2663,
+				"updated_at": "2026-12-01T08:00:00.000Z"
+			},
+			{
+				"user_id": "ce594d95-7058-42bc-afce-448aea1007f0",
+				"balance": 459,
+				"total_won": 421,
+				"updated_at": "2026-11-30T09:00:00.000Z"
+			}
+		],
+		"transactions": [
+			{
+				"id": "325e2b8c-49ec-4072-a0cf-f26add83a92b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 1000,
+				"balance_after": 1000,
+				"type": "signup_bonus",
+				"reference_id": null,
+				"created_at": "2026-05-15T02:00:00.000Z"
+			},
+			{
+				"id": "b89c0116-0f67-4a47-a408-562b320ffea9",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 250,
+				"balance_after": 1250,
+				"type": "admin_adjustment",
+				"reference_id": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"created_at": "2026-10-22T12:00:00.000Z"
+			},
+			{
+				"id": "2bf0252d-4deb-4123-adc2-f424f3c4315b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1247,
+				"type": "purchase",
+				"reference_id": "bcb7aa7d-8942-43d9-a913-8f55c317a10f",
+				"created_at": "2026-11-16T20:24:00.000Z"
+			},
+			{
+				"id": "55e32b08-f835-4aa4-a9a9-1cb075c4963d",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1244,
+				"type": "purchase",
+				"reference_id": "4f0638d4-f926-4149-af9a-97c5be981adf",
+				"created_at": "2026-11-16T20:41:00.000Z"
+			},
+			{
+				"id": "b7532b7a-137b-42f8-acf2-d3e0427be40c",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1241,
+				"type": "purchase",
+				"reference_id": "d630d559-daa8-47c3-a392-2d79cd613af7",
+				"created_at": "2026-11-18T20:23:00.000Z"
+			},
+			{
+				"id": "647bc862-427e-4eb2-ae59-c5f1fcebdf46",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1238,
+				"type": "purchase",
+				"reference_id": "0440780a-04d0-49b0-acff-f0c54c4ac70b",
+				"created_at": "2026-11-18T20:35:00.000Z"
+			},
+			{
+				"id": "82857926-69e9-414f-a423-7917d14655c8",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 100,
+				"balance_after": 1338,
+				"type": "prize",
+				"reference_id": "0440780a-04d0-49b0-acff-f0c54c4ac70b",
+				"created_at": "2026-11-18T20:51:00.000Z"
+			},
+			{
+				"id": "7427a8da-9f93-467b-a1da-47b9752a6af4",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1335,
+				"type": "purchase",
+				"reference_id": "f930fe15-8743-4d2e-ae0b-9b837657f1b3",
+				"created_at": "2026-11-21T20:14:00.000Z"
+			},
+			{
+				"id": "e3f2d354-f40b-4d3c-a6ba-1807417eda43",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1332,
+				"type": "purchase",
+				"reference_id": "330828da-b779-4b36-ac05-32ba8566cf93",
+				"created_at": "2026-11-21T20:29:00.000Z"
+			},
+			{
+				"id": "eb0de0d0-16ec-4367-a41e-f218c51b0239",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1329,
+				"type": "purchase",
+				"reference_id": "43240a77-c29e-4b35-ab5f-91a9ef359002",
+				"created_at": "2026-11-22T20:16:00.000Z"
+			},
+			{
+				"id": "765d654a-b460-4d0f-a23c-631f0794671e",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1326,
+				"type": "purchase",
+				"reference_id": "44062231-ec25-49a2-ab47-28bbf3b12c2c",
+				"created_at": "2026-11-22T20:18:00.000Z"
+			},
+			{
+				"id": "8591dc7f-c507-4236-a0c1-ce68df190356",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1324,
+				"type": "purchase",
+				"reference_id": "83cc0b48-6157-4e5f-a4f5-e7357fdb7fbb",
+				"created_at": "2026-11-24T14:14:00.000Z"
+			},
+			{
+				"id": "0d6cdd5a-9b4f-4572-a2ac-a64519b5357b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1322,
+				"type": "purchase",
+				"reference_id": "85ae4474-b49a-4769-a114-085821356dae",
+				"created_at": "2026-11-24T14:29:00.000Z"
+			},
+			{
+				"id": "464eda5b-e615-4818-a303-0975fea8a5b2",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 15,
+				"balance_after": 1337,
+				"type": "prize",
+				"reference_id": "85ae4474-b49a-4769-a114-085821356dae",
+				"created_at": "2026-11-24T14:46:00.000Z"
+			},
+			{
+				"id": "7b349dcd-bbc3-45ee-a61e-edc91af48a15",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1335,
+				"type": "purchase",
+				"reference_id": "2dbea129-e47b-4f7b-a5e9-50678e767775",
+				"created_at": "2026-11-25T02:33:00.000Z"
+			},
+			{
+				"id": "2a291d41-9f50-48a6-acc6-63794cf1c39b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1333,
+				"type": "purchase",
+				"reference_id": "d80dc026-bb82-4cfa-a612-12676f104c2c",
+				"created_at": "2026-11-26T14:12:00.000Z"
+			},
+			{
+				"id": "ebc27842-90b9-46f3-ae6c-c94324cf577c",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1330,
+				"type": "purchase",
+				"reference_id": "8a5986f2-f60e-4006-adce-033c766c2258",
+				"created_at": "2026-11-27T20:40:00.000Z"
+			},
+			{
+				"id": "639c8af3-d74a-42b6-a4ba-ff1dc31db0a6",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1327,
+				"type": "purchase",
+				"reference_id": "c743373c-30ac-4b2f-ac9d-3f2b12935c2c",
+				"created_at": "2026-11-27T20:45:00.000Z"
+			},
+			{
+				"id": "eb1b8525-fa58-4a9d-a1fa-160be191dae4",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 3,
+				"balance_after": 1330,
+				"type": "refund",
+				"reference_id": "8a5986f2-f60e-4006-adce-033c766c2258",
+				"created_at": "2026-11-27T20:54:00.000Z"
+			},
+			{
+				"id": "236f6bb0-cd4e-481e-a190-7eaf796d2586",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 3,
+				"balance_after": 1333,
+				"type": "refund",
+				"reference_id": "c743373c-30ac-4b2f-ac9d-3f2b12935c2c",
+				"created_at": "2026-11-27T20:54:00.000Z"
+			},
+			{
+				"id": "d5dd435d-4d0d-4e3d-aa2b-cf3a89ef2176",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1331,
+				"type": "purchase",
+				"reference_id": "66cac291-ec97-49ed-a4d6-96277f5cb312",
+				"created_at": "2026-11-29T14:09:00.000Z"
+			},
+			{
+				"id": "57ae94e6-6a08-4919-a1c5-5dfdffb1f2a7",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1329,
+				"type": "purchase",
+				"reference_id": "0da02ada-781e-418b-aad7-6571392d30e7",
+				"created_at": "2026-11-29T14:28:00.000Z"
+			},
+			{
+				"id": "6038c180-db51-438a-a667-d25aea6ee193",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 2,
+				"balance_after": 1331,
+				"type": "refund",
+				"reference_id": "0da02ada-781e-418b-aad7-6571392d30e7",
+				"created_at": "2026-11-29T14:49:00.000Z"
+			},
+			{
+				"id": "42ee5bca-c867-4c92-abfb-9264a1f3b49a",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 2,
+				"balance_after": 1333,
+				"type": "refund",
+				"reference_id": "66cac291-ec97-49ed-a4d6-96277f5cb312",
+				"created_at": "2026-11-29T14:49:00.000Z"
+			},
+			{
+				"id": "30a1570c-5683-482b-a0c2-32a429bf62b4",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1332,
+				"type": "purchase",
+				"reference_id": "bd9c2201-f809-4101-a89a-da40274a906d",
+				"created_at": "2026-11-30T07:48:00.000Z"
+			},
+			{
+				"id": "b44f7da9-98c2-4fb7-acfd-729c9fc41949",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1331,
+				"type": "purchase",
+				"reference_id": "5fa7a50c-39b8-4c76-a49a-1524fe78c264",
+				"created_at": "2026-11-30T10:18:00.000Z"
+			},
+			{
+				"id": "c76a27a2-16b3-49ec-aefd-a073c1b4906d",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1330,
+				"type": "purchase",
+				"reference_id": "3bf91863-9eac-4243-a315-fde2e5bb44ca",
+				"created_at": "2026-11-30T12:09:00.000Z"
+			},
+			{
+				"id": "e8a0e639-3822-470f-abb9-61fe13777cda",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 5,
+				"balance_after": 1335,
+				"type": "prize",
+				"reference_id": "3bf91863-9eac-4243-a315-fde2e5bb44ca",
+				"created_at": "2026-11-30T12:25:00.000Z"
+			},
+			{
+				"id": "f03472dd-7e52-4864-affc-7981bc56220a",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1334,
+				"type": "purchase",
+				"reference_id": "113589eb-94f7-469c-a71f-e542b64bbfbd",
+				"created_at": "2026-11-30T14:59:00.000Z"
+			},
+			{
+				"id": "97adf5da-ba30-4365-ad1f-4aec000c8064",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1333,
+				"type": "purchase",
+				"reference_id": "bf68dd4d-3b8e-4f0f-ae72-5c2ddf5f1783",
+				"created_at": "2026-11-30T16:05:00.000Z"
+			},
+			{
+				"id": "cba59bb2-721a-4868-ab20-9ce9f644f266",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1332,
+				"type": "purchase",
+				"reference_id": "30580d63-c180-4028-a923-f4eb1520e09f",
+				"created_at": "2026-11-30T16:20:00.000Z"
+			},
+			{
+				"id": "b158e443-a53b-402b-a8d2-3486892afde0",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1329,
+				"type": "purchase",
+				"reference_id": "897ade66-fd7b-4e9a-ab1e-89e5521c8e2b",
+				"created_at": "2026-11-30T20:12:00.000Z"
+			},
+			{
+				"id": "b0c720ce-8425-4a55-af70-7360ab5a8140",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1326,
+				"type": "purchase",
+				"reference_id": "1a4337ec-c9f9-4f02-a778-16eea2648fb9",
+				"created_at": "2026-11-30T20:17:00.000Z"
+			},
+			{
+				"id": "539657b9-6c63-46a2-adc1-c1a9ee23fdf8",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1325,
+				"type": "purchase",
+				"reference_id": "2746ec68-1451-4543-a413-1ac4180871cc",
+				"created_at": "2026-12-01T03:00:00.000Z"
+			},
+			{
+				"id": "937fbf25-617f-4701-a460-e5d4d2991481",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1324,
+				"type": "purchase",
+				"reference_id": "c3cf5110-dd41-44a6-aebe-60fbd622f8d7",
+				"created_at": "2026-12-01T03:10:00.000Z"
+			},
+			{
+				"id": "eb287ad9-678e-40a7-a12d-483e3fcb1119",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": 5,
+				"balance_after": 1329,
+				"type": "prize",
+				"reference_id": "c3cf5110-dd41-44a6-aebe-60fbd622f8d7",
+				"created_at": "2026-12-01T03:25:00.000Z"
+			},
+			{
+				"id": "846e535a-18a0-4ea9-a999-6911a681a474",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1328,
+				"type": "purchase",
+				"reference_id": "29015cdc-c2cb-488d-ae75-e722c3210e53",
+				"created_at": "2026-12-01T03:53:00.000Z"
+			},
+			{
+				"id": "a34331e7-31c6-4b94-af41-2dcc841df8c5",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1327,
+				"type": "purchase",
+				"reference_id": "541c8cd9-5186-43cd-a161-0f928b4b092a",
+				"created_at": "2026-12-01T04:20:00.000Z"
+			},
+			{
+				"id": "e0954b6a-300a-4824-a225-9faf839be667",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1326,
+				"type": "purchase",
+				"reference_id": "04fd9834-7ae2-43b1-a91b-c4fdc138af70",
+				"created_at": "2026-12-01T07:08:00.000Z"
+			},
+			{
+				"id": "6d5ad491-13ad-4e9d-a65e-c86c961956ce",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1325,
+				"type": "purchase",
+				"reference_id": "e4c41062-f83a-4d0e-a879-1fcd262080ab",
+				"created_at": "2026-12-01T13:03:00.000Z"
+			},
+			{
+				"id": "d86a4f4f-7744-4931-a6db-12a4842a96f6",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -1,
+				"balance_after": 1324,
+				"type": "purchase",
+				"reference_id": "3b560608-c28c-4053-a5f7-e47fabd06acd",
+				"created_at": "2026-12-01T14:02:00.000Z"
+			},
+			{
+				"id": "670b067b-5ef6-4604-ac49-ae3640eaaf6b",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1322,
+				"type": "purchase",
+				"reference_id": "8458a6a1-3831-4f57-ada0-ea66fa16ba97",
+				"created_at": "2026-12-01T14:11:00.000Z"
+			},
+			{
+				"id": "d98826f5-4547-4260-aba1-ec69e58ff0bd",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1319,
+				"type": "purchase",
+				"reference_id": "d2adaff5-e060-4774-ac69-174ad0dfe97b",
+				"created_at": "2026-12-01T20:42:00.000Z"
+			},
+			{
+				"id": "9264ea11-966b-4472-ab92-b3fd6e4b58bc",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -2,
+				"balance_after": 1317,
+				"type": "purchase",
+				"reference_id": "9cc1d2ee-47b7-4d31-a84c-ba109c21cd76",
+				"created_at": "2026-12-02T14:10:00.000Z"
+			},
+			{
+				"id": "08c00b4f-d1e2-4c9b-af1b-c29e2336a29e",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"amount": -3,
+				"balance_after": 1314,
+				"type": "purchase",
+				"reference_id": "4db5f790-cf54-4e91-ada0-877207635786",
+				"created_at": "2026-12-02T20:28:00.000Z"
+			}
+		]
+	},
+	"admin": {
+		"admin_actions": [
+			{
+				"id": "86aedd25-1139-426d-ab11-6e01a2ea520c",
+				"admin_id": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"action": "game_type_disabled",
+				"target_type": "game_type",
+				"target_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"description": "Super 7 wstrzymana na czas zmiany zasad",
+				"created_at": "2026-11-22T12:00:00.000Z"
+			},
+			{
+				"id": "17a48f73-307f-4c22-a3d8-88975a171d4c",
+				"admin_id": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"action": "points_adjusted",
+				"target_type": "wallet",
+				"target_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"description": "+250 pkt: bonus za zgłoszenie błędu",
+				"created_at": "2026-10-22T12:00:00.000Z"
+			},
+			{
+				"id": "abea784d-375b-48e6-ad2a-68dcebfe90f3",
+				"admin_id": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"action": "game_created",
+				"target_type": "game",
+				"target_id": "61187c22-d85a-401a-a53c-1a2007650c14",
+				"description": "Zaplanowano Sylwestrowe Losowanie",
+				"created_at": "2026-11-29T12:00:00.000Z"
+			}
+		],
+		"reports": [
+			{
+				"id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"created_by": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"type": "daily_summary",
+				"period_from": "2026-11-01",
+				"period_to": "2026-11-30",
+				"created_at": "2026-12-01T09:00:00.000Z"
+			},
+			{
+				"id": "7ff71a91-84da-4bfd-a904-6cad93b2b389",
+				"created_by": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"type": "game_stats",
+				"period_from": "2026-11-01",
+				"period_to": "2026-11-30",
+				"created_at": "2026-12-01T09:00:00.000Z"
+			},
+			{
+				"id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"created_by": "3d58ce20-fe80-4793-a0b2-21905baa60b3",
+				"type": "user_activity",
+				"period_from": "2026-11-01",
+				"period_to": "2026-11-30",
+				"created_at": "2026-12-01T09:00:00.000Z"
+			}
+		],
+		"daily_summary_report_rows": [
+			{
+				"id": "5eb782c6-300b-4d23-a819-469e0afecd78",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-01",
+				"games_played": 28,
+				"active_players": 85,
+				"points_spent": 2388,
+				"points_awarded": 2128
+			},
+			{
+				"id": "90223011-037d-45e3-a44b-43bbe663c8ca",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-02",
+				"games_played": 30,
+				"active_players": 66,
+				"points_spent": 1645,
+				"points_awarded": 1014
+			},
+			{
+				"id": "476cccc3-83c7-4146-af40-1de05e9a0dbe",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-03",
+				"games_played": 27,
+				"active_players": 59,
+				"points_spent": 1599,
+				"points_awarded": 968
+			},
+			{
+				"id": "59c52820-68af-4f11-aab9-8133fef99ef3",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-04",
+				"games_played": 28,
+				"active_players": 70,
+				"points_spent": 1190,
+				"points_awarded": 686
+			},
+			{
+				"id": "fab1dc99-780a-46b3-a50c-f91ce2f276ef",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-05",
+				"games_played": 30,
+				"active_players": 55,
+				"points_spent": 1808,
+				"points_awarded": 1496
+			},
+			{
+				"id": "ad715e23-08cc-40ce-aaf9-9ca019349ba9",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-06",
+				"games_played": 30,
+				"active_players": 67,
+				"points_spent": 1519,
+				"points_awarded": 1101
+			},
+			{
+				"id": "0732b149-f1a4-4dc9-a47c-d7ca1145e914",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-07",
+				"games_played": 26,
+				"active_players": 73,
+				"points_spent": 2193,
+				"points_awarded": 1259
+			},
+			{
+				"id": "71c9fbe8-f330-4696-a0a5-52399443a26a",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-08",
+				"games_played": 30,
+				"active_players": 88,
+				"points_spent": 2108,
+				"points_awarded": 1177
+			},
+			{
+				"id": "53981e02-91e1-4b25-a851-87921abb6d2a",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-09",
+				"games_played": 27,
+				"active_players": 68,
+				"points_spent": 1989,
+				"points_awarded": 1399
+			},
+			{
+				"id": "d6698b0e-8475-425d-aeb2-a8bacf7248da",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-10",
+				"games_played": 26,
+				"active_players": 77,
+				"points_spent": 1609,
+				"points_awarded": 1033
+			},
+			{
+				"id": "b928e8d1-a7d2-495b-a9a8-9273bc007a01",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-11",
+				"games_played": 30,
+				"active_players": 75,
+				"points_spent": 1985,
+				"points_awarded": 1677
+			},
+			{
+				"id": "bc51e055-9fd2-4872-a604-a02bdd420072",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-12",
+				"games_played": 29,
+				"active_players": 76,
+				"points_spent": 1305,
+				"points_awarded": 1016
+			},
+			{
+				"id": "f1c01af7-30c4-4ff5-a895-5ea5dc033069",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-13",
+				"games_played": 29,
+				"active_players": 59,
+				"points_spent": 2006,
+				"points_awarded": 1465
+			},
+			{
+				"id": "167d1ff8-cf8a-494a-a745-89e35075dc98",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-14",
+				"games_played": 30,
+				"active_players": 102,
+				"points_spent": 2765,
+				"points_awarded": 2285
+			},
+			{
+				"id": "df9c5bd7-1583-489f-aef2-b0931289a121",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-15",
+				"games_played": 26,
+				"active_players": 102,
+				"points_spent": 2678,
+				"points_awarded": 1799
+			},
+			{
+				"id": "e3c867a8-13cd-4c9d-ad2c-8319c4a85f11",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-16",
+				"games_played": 27,
+				"active_players": 73,
+				"points_spent": 2163,
+				"points_awarded": 1422
+			},
+			{
+				"id": "f816374c-1c42-431d-a59f-e57d813d5f83",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-17",
+				"games_played": 30,
+				"active_players": 68,
+				"points_spent": 1766,
+				"points_awarded": 1470
+			},
+			{
+				"id": "b597eebf-2caf-4cf5-ab86-38ff8cb8f175",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-18",
+				"games_played": 29,
+				"active_players": 58,
+				"points_spent": 1996,
+				"points_awarded": 1337
+			},
+			{
+				"id": "01bceb9d-737c-4a61-a017-40c50d850240",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-19",
+				"games_played": 30,
+				"active_players": 65,
+				"points_spent": 2002,
+				"points_awarded": 1397
+			},
+			{
+				"id": "f4b0ba3a-38ee-49b1-a2f2-418b55fae7a4",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-20",
+				"games_played": 26,
+				"active_players": 72,
+				"points_spent": 1667,
+				"points_awarded": 1239
+			},
+			{
+				"id": "3d5f119e-9aae-40dc-a283-c3c6c74e07bd",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-21",
+				"games_played": 26,
+				"active_players": 113,
+				"points_spent": 2288,
+				"points_awarded": 1929
+			},
+			{
+				"id": "56d14191-4c79-4c61-ae25-bcfd83d85343",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-22",
+				"games_played": 30,
+				"active_players": 107,
+				"points_spent": 2260,
+				"points_awarded": 1788
+			},
+			{
+				"id": "ee872450-1980-4997-a29e-a5e8d13158fd",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-23",
+				"games_played": 30,
+				"active_players": 64,
+				"points_spent": 1787,
+				"points_awarded": 1246
+			},
+			{
+				"id": "30777ecc-26a0-4302-accc-d8173fc7f846",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-24",
+				"games_played": 29,
+				"active_players": 82,
+				"points_spent": 2291,
+				"points_awarded": 1859
+			},
+			{
+				"id": "494b5db2-7f3f-462c-abc4-0adb72444fea",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-25",
+				"games_played": 28,
+				"active_players": 85,
+				"points_spent": 1585,
+				"points_awarded": 1115
+			},
+			{
+				"id": "6d93bd4f-c8cd-46bf-a298-1ae5e95d3573",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-26",
+				"games_played": 30,
+				"active_players": 87,
+				"points_spent": 2240,
+				"points_awarded": 1756
+			},
+			{
+				"id": "2715f7af-93e0-46f2-a9b4-71aafde8ff1f",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-27",
+				"games_played": 26,
+				"active_players": 67,
+				"points_spent": 2348,
+				"points_awarded": 1942
+			},
+			{
+				"id": "4d7f0bdf-9454-4970-a556-94218fc57aa7",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-28",
+				"games_played": 29,
+				"active_players": 120,
+				"points_spent": 2372,
+				"points_awarded": 1806
+			},
+			{
+				"id": "4e82a143-582c-4bd2-afef-467bd04ce21d",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-29",
+				"games_played": 29,
+				"active_players": 113,
+				"points_spent": 2645,
+				"points_awarded": 1744
+			},
+			{
+				"id": "cb619178-62f1-4000-aa94-0f1595919ee4",
+				"report_id": "5f07fd8b-6df7-4f4d-a358-f38763a79f42",
+				"day": "2026-11-30",
+				"games_played": 28,
+				"active_players": 71,
+				"points_spent": 1726,
+				"points_awarded": 1405
+			}
+		],
+		"game_stats_report_rows": [
+			{
+				"id": "af091d22-708c-46c0-a169-b0bac41e9f3a",
+				"report_id": "7ff71a91-84da-4bfd-a904-6cad93b2b389",
+				"game_type_id": "9b2a9902-4a27-4e42-aba5-9891664f9d24",
+				"games_played": 46,
+				"coupons_sold": 1361,
+				"points_spent": 4083,
+				"points_awarded": 3203
+			},
+			{
+				"id": "f7be7dea-0aac-49db-a652-1e65b5735e63",
+				"report_id": "7ff71a91-84da-4bfd-a904-6cad93b2b389",
+				"game_type_id": "276812a2-4a4b-4c13-a5ec-7f196aa838cc",
+				"games_played": 37,
+				"coupons_sold": 3567,
+				"points_spent": 7134,
+				"points_awarded": 4440
+			},
+			{
+				"id": "05eb1598-d9e8-4cc7-a9c3-71cf2622419d",
+				"report_id": "7ff71a91-84da-4bfd-a904-6cad93b2b389",
+				"game_type_id": "5faf2ac7-4988-47f5-ab47-6e1724990f9c",
+				"games_played": 720,
+				"coupons_sold": 2134,
+				"points_spent": 2134,
+				"points_awarded": 1547
+			},
+			{
+				"id": "b8f038e4-950f-4a11-a1c6-aa3186b591ce",
+				"report_id": "7ff71a91-84da-4bfd-a904-6cad93b2b389",
+				"game_type_id": "6f00e8b4-d9ac-4554-a1bc-54b40df15ed7",
+				"games_played": 4,
+				"coupons_sold": 148,
+				"points_spent": 592,
+				"points_awarded": 381
+			}
+		],
+		"user_activity_report_rows": [
+			{
+				"id": "60c49b24-5239-4294-af39-c5dd235dbb73",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"coupons_bought": 35,
+				"points_spent": 71,
+				"points_won": 125,
+				"last_seen_at": "2026-12-01T11:59:00.000Z"
+			},
+			{
+				"id": "0cc5cca0-dcd8-4300-a05b-0242e9f7b69d",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "134ad24e-9980-4ca1-a119-7065657dbf5e",
+				"coupons_bought": 96,
+				"points_spent": 192,
+				"points_won": 574,
+				"last_seen_at": "2026-12-01T11:56:00.000Z"
+			},
+			{
+				"id": "cbf3127a-22de-43a7-aacf-869e4dff30fd",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "24b299d7-67a9-49b1-af4b-2e634067c8ad",
+				"coupons_bought": 113,
+				"points_spent": 113,
+				"points_won": 555,
+				"last_seen_at": "2026-12-01T04:25:00.000Z"
+			},
+			{
+				"id": "f57f32be-2921-4ed7-a7da-9c021c969bac",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "39201609-d980-4efb-a8f4-1f440309a429",
+				"coupons_bought": 5,
+				"points_spent": 10,
+				"points_won": 290,
+				"last_seen_at": "2026-12-01T04:27:00.000Z"
+			},
+			{
+				"id": "27a3e80c-2663-4778-a12c-734f679ee27a",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "523d9e31-5b8a-4bee-a9be-392d0cffd8b3",
+				"coupons_bought": 35,
+				"points_spent": 105,
+				"points_won": 823,
+				"last_seen_at": "2026-12-01T03:11:00.000Z"
+			},
+			{
+				"id": "b953639d-57c4-441b-a614-e0e93cf94daf",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "40ca0979-0c31-457a-a9b4-68903f6cd580",
+				"coupons_bought": 115,
+				"points_spent": 115,
+				"points_won": 259,
+				"last_seen_at": "2026-12-01T03:43:00.000Z"
+			},
+			{
+				"id": "9548147b-eb74-46a5-a0ef-f01564593ab5",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "c17d3a58-3c65-4a54-a6f6-cd42c532cf2a",
+				"coupons_bought": 36,
+				"points_spent": 36,
+				"points_won": 349,
+				"last_seen_at": "2026-12-01T10:20:00.000Z"
+			},
+			{
+				"id": "903b31fa-7bf6-4b5b-a971-646970353af5",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "ab1cce36-e215-4608-a0fd-3d52c1038688",
+				"coupons_bought": 46,
+				"points_spent": 46,
+				"points_won": 210,
+				"last_seen_at": "2026-12-01T04:57:00.000Z"
+			},
+			{
+				"id": "c6d1ae17-fd04-46f6-aa1b-61a04acb0d3f",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "a6e3db59-4a11-415c-a0cd-27d518202c88",
+				"coupons_bought": 97,
+				"points_spent": 291,
+				"points_won": 110,
+				"last_seen_at": "2026-12-01T05:15:00.000Z"
+			},
+			{
+				"id": "b98fba03-686b-43d6-a1e3-839cde8a4933",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "b762295c-91f4-449f-ab04-28a73708b18a",
+				"coupons_bought": 37,
+				"points_spent": 111,
+				"points_won": 192,
+				"last_seen_at": "2026-12-01T02:33:00.000Z"
+			},
+			{
+				"id": "8ef134b8-b22d-46bb-a4d5-89e1bbacbb2d",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "e62b8bcc-21d7-4f37-a1ab-f477863b0bd4",
+				"coupons_bought": 23,
+				"points_spent": 46,
+				"points_won": 325,
+				"last_seen_at": "2026-12-01T06:41:00.000Z"
+			},
+			{
+				"id": "0312e429-976a-4f9a-a671-ed72447008de",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "13ca05f7-945e-4659-a51d-a6abfd2eddac",
+				"coupons_bought": 78,
+				"points_spent": 156,
+				"points_won": 68,
+				"last_seen_at": "2026-12-01T11:53:00.000Z"
+			},
+			{
+				"id": "0d4dfd57-9e4c-4bf1-a981-ec7f8d0d7593",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "df3c6ecc-3336-4d23-aa18-315cbb3fc6d6",
+				"coupons_bought": 57,
+				"points_spent": 171,
+				"points_won": 261,
+				"last_seen_at": "2026-12-01T11:51:00.000Z"
+			},
+			{
+				"id": "56ad463c-6172-4229-a5fa-2903a8a73d24",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "e0b4341c-457b-49b6-af43-815ace7f5bae",
+				"coupons_bought": 61,
+				"points_spent": 183,
+				"points_won": 489,
+				"last_seen_at": "2026-12-01T04:10:00.000Z"
+			},
+			{
+				"id": "e3a78460-982c-4acb-afc5-54cc8a7c08be",
+				"report_id": "f526b750-55f8-472e-ac3d-f3f5b0a58706",
+				"user_id": "ce594d95-7058-42bc-afce-448aea1007f0",
+				"coupons_bought": 70,
+				"points_spent": 70,
+				"points_won": 396,
+				"last_seen_at": "2026-12-01T08:35:00.000Z"
+			}
+		]
+	},
+	"notifications": {
+		"notification_settings": [
+			{
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"email": "demo.player@example.com",
+				"email_enabled": true
+			}
+		],
+		"notifications": [
+			{
+				"id": "bc21fe49-b99a-4ffa-ae94-45092e2a98d7",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"type": "upcoming_game",
+				"title": "Losowanie wkrótce",
+				"body": "Szybka Trójka losuje za 23 minuty.",
+				"read_at": null,
+				"created_at": "2026-12-01T11:50:00.000Z"
+			},
+			{
+				"id": "4275282e-67d8-4707-abd6-b01c61fe1043",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"type": "prize",
+				"title": "Wygrana!",
+				"body": "Twój kupon wygrał 5 pkt.",
+				"read_at": null,
+				"created_at": "2026-12-01T03:10:00.000Z"
+			},
+			{
+				"id": "1845421c-4408-45b5-af4a-d1b747e85a8f",
+				"user_id": "d6d77053-92bc-4af6-a332-8bea8c4c6904",
+				"type": "game_result",
+				"title": "Wyniki już są",
+				"body": "Opublikowano wyniki Klasyka 6/49.",
+				"read_at": "2026-11-30T16:00:00.000Z",
+				"created_at": "2026-11-30T14:00:00.000Z"
+			}
+		]
+	}
+}

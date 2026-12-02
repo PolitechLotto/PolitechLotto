@@ -47,3 +47,11 @@ function subscribe(listener: () => void): () => void {
 export function useSession(): Session {
 	return useSyncExternalStore(subscribe, getSession, getSession);
 }
+
+/** Returns the logged-in user's ID, or throws a 401 like the gateway would. */
+export function requireUserId(): string {
+	if (!current.userId) {
+		throw new Error("401: nie zalogowano");
+	}
+	return current.userId;
+}

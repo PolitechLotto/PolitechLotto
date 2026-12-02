@@ -1,4 +1,3 @@
-import os
 import uuid
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -7,15 +6,13 @@ from typing import Any
 from sqlalchemy import Select, case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from .models import Coupon, CouponStatus
+from betting.settings import get_settings
 
-DEFAULT_DATABASE_URL = "postgresql+asyncpg://betting:betting@localhost:5432/betting"
+from .models import Coupon, CouponStatus
 
 
 def create_session_factory(url: str | None = None) -> async_sessionmaker[AsyncSession]:
-    engine = create_async_engine(
-        url or os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)
-    )
+    engine = create_async_engine(url or get_settings().database_url)
     return async_sessionmaker(engine, expire_on_commit=False)
 
 

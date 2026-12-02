@@ -43,7 +43,7 @@ OpenResty reverse proxy and API gateway, the single entry point to the backend
 
 ## Environment variables
 
-| Variable | Default (in `docker-compose.yml`) | |
+| Variable | Value in `.env.example` | |
 |---|---|---|
 | `JWT_SECRET` | `politechlotto-dev-secret-change-me-in-production` | Must be the same as auth's. If empty, every token is rejected. |
 | `CORS_ALLOWED_ORIGIN` | `http://localhost:3000` | The frontend origin (exact match). |
@@ -56,6 +56,7 @@ See [`.env.example`](../.env.example).
 From the repository root:
 
 ```bash
+cp .env.example .env   # once
 docker compose up -d --build
 curl http://localhost:8080/api/wallet/v1/leaderboard
 ```
@@ -71,7 +72,7 @@ The tests in `test/` send requests through the gateway running in Docker Compose
 `X-Forwarded-For` (test only), so each rate-limit test acts as its own client IP.
 
 ```bash
-# from the repository root
+# from the repository root, with .env in place (cp .env.example .env)
 docker compose -f docker-compose.yml -f docker-compose.test.yml up -d --build \
     gateway auth lotto betting wallet admin notifications
 
@@ -85,4 +86,4 @@ docker compose -f docker-compose.yml -f docker-compose.test.yml down -v
 ```
 
 `GATEWAY_URL`, `JWT_SECRET` and `CORS_ALLOWED_ORIGIN` must match the running gateway
-(the defaults do).
+(the values in `.env.example` do).

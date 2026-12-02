@@ -10,33 +10,241 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PlayerRouteImport } from './routes/_player'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LeaderboardRouteImport } from './routes/leaderboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as PlayerDashboardRouteImport } from './routes/_player/dashboard'
+import { Route as PlayerProfileRouteImport } from './routes/_player/profile'
+import { Route as PlayerWalletRouteImport } from './routes/_player/wallet'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminPlayersRouteImport } from './routes/admin/players'
+import { Route as AdminStatisticsRouteImport } from './routes/admin/statistics'
+import { Route as GamesGameIdRouteImport } from './routes/games/$gameId'
+import { Route as PlayersUserIdRouteImport } from './routes/players/$userId'
+import { Route as AdminGamesIndexRouteImport } from './routes/admin/games/index'
+import { Route as AdminGamesGameTypeIdRouteImport } from './routes/admin/games/$gameTypeId'
+import { Route as AdminGamesNewRouteImport } from './routes/admin/games/new'
+import { Route as AdminGamesPlanRouteImport } from './routes/admin/games/plan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlayerRoute = PlayerRouteImport.update({
+  id: '/_player',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeaderboardRoute = LeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayerDashboardRoute = PlayerDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => PlayerRoute,
+} as any)
+const PlayerProfileRoute = PlayerProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PlayerRoute,
+} as any)
+const PlayerWalletRoute = PlayerWalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => PlayerRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPlayersRoute = AdminPlayersRouteImport.update({
+  id: '/players',
+  path: '/players',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStatisticsRoute = AdminStatisticsRouteImport.update({
+  id: '/statistics',
+  path: '/statistics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const GamesGameIdRoute = GamesGameIdRouteImport.update({
+  id: '/games/$gameId',
+  path: '/games/$gameId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayersUserIdRoute = PlayersUserIdRouteImport.update({
+  id: '/players/$userId',
+  path: '/players/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminGamesIndexRoute = AdminGamesIndexRouteImport.update({
+  id: '/games/',
+  path: '/games/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGamesGameTypeIdRoute = AdminGamesGameTypeIdRouteImport.update({
+  id: '/games/$gameTypeId',
+  path: '/games/$gameTypeId',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGamesNewRoute = AdminGamesNewRouteImport.update({
+  id: '/games/new',
+  path: '/games/new',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGamesPlanRoute = AdminGamesPlanRouteImport.update({
+  id: '/games/plan',
+  path: '/games/plan',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/leaderboard': typeof LeaderboardRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/dashboard': typeof PlayerDashboardRoute
+  '/profile': typeof PlayerProfileRoute
+  '/wallet': typeof PlayerWalletRoute
+  '/admin/players': typeof AdminPlayersRoute
+  '/admin/statistics': typeof AdminStatisticsRoute
+  '/games/$gameId': typeof GamesGameIdRoute
+  '/players/$userId': typeof PlayersUserIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/games/$gameTypeId': typeof AdminGamesGameTypeIdRoute
+  '/admin/games/new': typeof AdminGamesNewRoute
+  '/admin/games/plan': typeof AdminGamesPlanRoute
+  '/admin/games/': typeof AdminGamesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/leaderboard': typeof LeaderboardRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/dashboard': typeof PlayerDashboardRoute
+  '/profile': typeof PlayerProfileRoute
+  '/wallet': typeof PlayerWalletRoute
+  '/admin/players': typeof AdminPlayersRoute
+  '/admin/statistics': typeof AdminStatisticsRoute
+  '/games/$gameId': typeof GamesGameIdRoute
+  '/players/$userId': typeof PlayersUserIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/admin/games/$gameTypeId': typeof AdminGamesGameTypeIdRoute
+  '/admin/games/new': typeof AdminGamesNewRoute
+  '/admin/games/plan': typeof AdminGamesPlanRoute
+  '/admin/games': typeof AdminGamesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_player': typeof PlayerRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/leaderboard': typeof LeaderboardRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/_player/dashboard': typeof PlayerDashboardRoute
+  '/_player/profile': typeof PlayerProfileRoute
+  '/_player/wallet': typeof PlayerWalletRoute
+  '/admin/players': typeof AdminPlayersRoute
+  '/admin/statistics': typeof AdminStatisticsRoute
+  '/games/$gameId': typeof GamesGameIdRoute
+  '/players/$userId': typeof PlayersUserIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/games/$gameTypeId': typeof AdminGamesGameTypeIdRoute
+  '/admin/games/new': typeof AdminGamesNewRoute
+  '/admin/games/plan': typeof AdminGamesPlanRoute
+  '/admin/games/': typeof AdminGamesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/leaderboard'
+    | '/login'
+    | '/register'
+    | '/dashboard'
+    | '/profile'
+    | '/wallet'
+    | '/admin/players'
+    | '/admin/statistics'
+    | '/games/$gameId'
+    | '/players/$userId'
+    | '/admin/'
+    | '/admin/games/$gameTypeId'
+    | '/admin/games/new'
+    | '/admin/games/plan'
+    | '/admin/games/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/leaderboard'
+    | '/login'
+    | '/register'
+    | '/dashboard'
+    | '/profile'
+    | '/wallet'
+    | '/admin/players'
+    | '/admin/statistics'
+    | '/games/$gameId'
+    | '/players/$userId'
+    | '/admin'
+    | '/admin/games/$gameTypeId'
+    | '/admin/games/new'
+    | '/admin/games/plan'
+    | '/admin/games'
+  id:
+    | '__root__'
+    | '/'
+    | '/_player'
+    | '/admin'
+    | '/leaderboard'
+    | '/login'
+    | '/register'
+    | '/_player/dashboard'
+    | '/_player/profile'
+    | '/_player/wallet'
+    | '/admin/players'
+    | '/admin/statistics'
+    | '/games/$gameId'
+    | '/players/$userId'
+    | '/admin/'
+    | '/admin/games/$gameTypeId'
+    | '/admin/games/new'
+    | '/admin/games/plan'
+    | '/admin/games/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PlayerRoute: typeof PlayerRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
+  LeaderboardRoute: typeof LeaderboardRoute
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  GamesGameIdRoute: typeof GamesGameIdRoute
+  PlayersUserIdRoute: typeof PlayersUserIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +256,174 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_player': {
+      id: '/_player'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PlayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leaderboard': {
+      id: '/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof LeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_player/dashboard': {
+      id: '/_player/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof PlayerDashboardRouteImport
+      parentRoute: typeof PlayerRoute
+    }
+    '/_player/profile': {
+      id: '/_player/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof PlayerProfileRouteImport
+      parentRoute: typeof PlayerRoute
+    }
+    '/_player/wallet': {
+      id: '/_player/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof PlayerWalletRouteImport
+      parentRoute: typeof PlayerRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/players': {
+      id: '/admin/players'
+      path: '/players'
+      fullPath: '/admin/players'
+      preLoaderRoute: typeof AdminPlayersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/statistics': {
+      id: '/admin/statistics'
+      path: '/statistics'
+      fullPath: '/admin/statistics'
+      preLoaderRoute: typeof AdminStatisticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/games/$gameId': {
+      id: '/games/$gameId'
+      path: '/games/$gameId'
+      fullPath: '/games/$gameId'
+      preLoaderRoute: typeof GamesGameIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/players/$userId': {
+      id: '/players/$userId'
+      path: '/players/$userId'
+      fullPath: '/players/$userId'
+      preLoaderRoute: typeof PlayersUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/games/': {
+      id: '/admin/games/'
+      path: '/games'
+      fullPath: '/admin/games/'
+      preLoaderRoute: typeof AdminGamesIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/games/$gameTypeId': {
+      id: '/admin/games/$gameTypeId'
+      path: '/games/$gameTypeId'
+      fullPath: '/admin/games/$gameTypeId'
+      preLoaderRoute: typeof AdminGamesGameTypeIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/games/new': {
+      id: '/admin/games/new'
+      path: '/games/new'
+      fullPath: '/admin/games/new'
+      preLoaderRoute: typeof AdminGamesNewRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/games/plan': {
+      id: '/admin/games/plan'
+      path: '/games/plan'
+      fullPath: '/admin/games/plan'
+      preLoaderRoute: typeof AdminGamesPlanRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface PlayerRouteChildren {
+  PlayerDashboardRoute: typeof PlayerDashboardRoute
+  PlayerProfileRoute: typeof PlayerProfileRoute
+  PlayerWalletRoute: typeof PlayerWalletRoute
+}
+
+const PlayerRouteChildren: PlayerRouteChildren = {
+  PlayerDashboardRoute: PlayerDashboardRoute,
+  PlayerProfileRoute: PlayerProfileRoute,
+  PlayerWalletRoute: PlayerWalletRoute,
+}
+
+const PlayerRouteWithChildren =
+  PlayerRoute._addFileChildren(PlayerRouteChildren)
+
+interface AdminRouteChildren {
+  AdminPlayersRoute: typeof AdminPlayersRoute
+  AdminStatisticsRoute: typeof AdminStatisticsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminGamesGameTypeIdRoute: typeof AdminGamesGameTypeIdRoute
+  AdminGamesNewRoute: typeof AdminGamesNewRoute
+  AdminGamesPlanRoute: typeof AdminGamesPlanRoute
+  AdminGamesIndexRoute: typeof AdminGamesIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminPlayersRoute: AdminPlayersRoute,
+  AdminStatisticsRoute: AdminStatisticsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminGamesGameTypeIdRoute: AdminGamesGameTypeIdRoute,
+  AdminGamesNewRoute: AdminGamesNewRoute,
+  AdminGamesPlanRoute: AdminGamesPlanRoute,
+  AdminGamesIndexRoute: AdminGamesIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PlayerRoute: PlayerRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
+  LeaderboardRoute: LeaderboardRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  GamesGameIdRoute: GamesGameIdRoute,
+  PlayersUserIdRoute: PlayersUserIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,17 +1,78 @@
-
 @import "tailwindcss";
+@import "@heroui/styles";
 
-* {
-  box-sizing: border-box;
+/*
+ * PolitechLotto theme, built from the three logo colours:
+ * navy #005AA0, sky #6CB6EF and ice #F2F7FB.
+ * These rules sit outside any layer, so they override HeroUI's defaults.
+ */
+:root {
+	--brand-navy: #005aa0;
+	--brand-sky: #6cb6ef;
+	--brand-ice: #f2f7fb;
+	--radius: 0.75rem;
+}
+
+:root,
+.light,
+[data-theme="light"] {
+	--accent: var(--brand-navy);
+	--accent-foreground: var(--white);
+	--background: var(--brand-ice);
+	--foreground: oklch(0.24 0.04 252);
+	--surface: var(--white);
+	--surface-secondary: oklch(0.955 0.012 245);
+	--surface-tertiary: oklch(0.93 0.018 245);
+	--overlay: var(--white);
+	--muted: oklch(0.52 0.03 250);
+	--default: oklch(0.93 0.018 245);
+	--default-foreground: var(--foreground);
+	--field-foreground: var(--foreground);
+	--border: oklch(0.9 0.02 245);
+	--separator: oklch(0.92 0.015 245);
+	--segment-foreground: var(--foreground);
+	/* Second chart series and highlights. */
+	--highlight: var(--brand-sky);
+}
+
+.dark,
+[data-theme="dark"] {
+	--accent: var(--brand-sky);
+	--accent-foreground: oklch(0.2 0.05 252);
+	--background: oklch(0.16 0.03 252);
+	--foreground: var(--brand-ice);
+	--surface: oklch(0.21 0.04 252);
+	--surface-secondary: oklch(0.25 0.045 252);
+	--surface-tertiary: oklch(0.28 0.05 252);
+	--overlay: oklch(0.23 0.04 252);
+	--muted: oklch(0.72 0.03 245);
+	--default: oklch(0.28 0.045 252);
+	--default-foreground: var(--foreground);
+	--field-background: oklch(0.21 0.04 252);
+	--field-foreground: var(--foreground);
+	--border: oklch(0.3 0.045 252);
+	--separator: oklch(0.27 0.04 252);
+	--segment: oklch(0.34 0.05 252);
+	--segment-foreground: var(--foreground);
+	--highlight: oklch(0.62 0.14 252);
 }
 
 html,
 body,
 #app {
-  min-height: 100%;
+	min-height: 100%;
 }
 
 body {
-  margin: 0;
+	margin: 0;
+	background: var(--background);
+	color: var(--foreground);
 }
 
+/*
+ * Tables: a rectangular header. HeroUI's secondary variant rounds the outer
+ * header cells into a pill, which looks off next to the square row hover.
+ */
+.table-root--secondary .table__column {
+	border-radius: 0;
+}

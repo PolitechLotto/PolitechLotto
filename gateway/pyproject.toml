@@ -1,0 +1,30 @@
+[project]
+name = "gateway"
+version = "0.0.1"
+description = "PolitechLotto API gateway integration tests"
+authors = [{ name = "PolitechLotto Team" }]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.16.10",
+    "pytest==8.4.2",
+    "mypy==1.20.2",
+    "httpx==0.28.1",
+    "pyjwt==2.15.1"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["test"]
+testpaths = ["test"]
+# The HS512 token in test_auth.py is signed with the (HS256-sized) dev secret on purpose.
+filterwarnings = ["ignore::jwt.warnings.InsecureKeyLengthWarning"]
+
+[tool.mypy]
+files = ["test"]
+mypy_path = "test"
+explicit_package_bases = true
+
+[tool.ruff.lint.isort]
+known-first-party = ["helpers"]

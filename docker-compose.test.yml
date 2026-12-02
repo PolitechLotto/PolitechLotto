@@ -1,0 +1,56 @@
+# Override for the gateway integration tests (gateway/test):
+#
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up -d --build gateway \
+#       auth lotto betting wallet admin notifications
+#
+# Every backend service is replaced by an echo upstream (same service name) that
+# returns the path and headers it received, so no database or broker is needed.
+# The source volumes from docker-compose.yml are reset so they don't hide
+# /app/echo.py in the echo image.
+
+services:
+  gateway:
+    volumes:
+      - ./gateway/test/realip.conf:/usr/local/openresty/nginx/conf/gateway.d/realip.conf:ro
+
+  auth:
+    build: ./gateway/test/echo
+    depends_on: !reset {}
+    volumes: !reset []
+    environment: !override
+      SERVICE_NAME: auth
+
+  lotto:
+    build: ./gateway/test/echo
+    depends_on: !reset {}
+    volumes: !reset []
+    environment: !override
+      SERVICE_NAME: lotto
+
+  betting:
+    build: ./gateway/test/echo
+    depends_on: !reset {}
+    volumes: !reset []
+    environment: !override
+      SERVICE_NAME: betting
+
+  wallet:
+    build: ./gateway/test/echo
+    depends_on: !reset {}
+    environment: !override
+      SERVICE_NAME: wallet
+
+  admin:
+    build: ./gateway/test/echo
+    depends_on: !reset {}
+    volumes: !reset []
+    environment: !override
+      SERVICE_NAME: admin
+
+  notifications:
+    build: ./gateway/test/echo
+    networks:
+      - backend
+    depends_on: !reset {}
+    environment: !override
+      SERVICE_NAME: notifications

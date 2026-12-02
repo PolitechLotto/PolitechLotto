@@ -1,12 +1,23 @@
-# Local development stack. Run from the repo root:
+# PolitechLotto backend (ADR 002, ADR 004). Run from the repo root:
 #   cp .env.example .env
 #   docker compose up --build
-# Service ports are not published; only the gateway will be exposed (POL-44).
+# The gateway is the only container with a published port; everything else is
+# reachable only on the Compose network.
+
+x-service-env: &service-env
+  BROKER_URL: ${BROKER_URL:?copy .env.example to .env}
+
+x-service-depends-on: &service-depends-on
+  postgres:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
 
 x-backend-service: &backend-service
   restart: unless-stopped
   networks:
     - backend
+  depends_on: *service-depends-on
   healthcheck:
     test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/alive', timeout=3)"]
     interval: 10s
@@ -15,45 +26,101 @@ x-backend-service: &backend-service
     start_period: 10s
 
 services:
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    networks:
+      - backend
+    ports:
+      - "${GATEWAY_PORT:-8080}:80"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:?copy .env.example to .env}
+    # No depends_on: the gateway resolves upstreams at request time, so it
+    # starts even when the services are still down.
+
   auth:
     <<: *backend-service
     build: ./auth
-    environment:
-      DATABASE_URL: ${AUTH_DATABASE_URL:?copy .env.example to .env}
-      BROKER_URL: ${BROKER_URL:?copy .env.example to .env}
-      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
     volumes:
       - ./auth/src:/app
+    environment:
+      <<: *service-env
+      DATABASE_URL: ${AUTH_DATABASE_URL:?copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
 
   lotto:
     <<: *backend-service
     build: ./lotto
-    environment:
-      DATABASE_URL: ${LOTTO_DATABASE_URL:?copy .env.example to .env}
-      BROKER_URL: ${BROKER_URL:?copy .env.example to .env}
     volumes:
       - ./lotto/src:/app
+    environment:
+      <<: *service-env
+      DATABASE_URL: ${LOTTO_DATABASE_URL:?copy .env.example to .env}
 
   betting:
     <<: *backend-service
     build: ./betting
+    volumes:
+      - ./betting/src:/app
     environment:
+      <<: *service-env
       DATABASE_URL: ${BETTING_DATABASE_URL:?copy .env.example to .env}
       LOTTO_URL: ${LOTTO_URL:?copy .env.example to .env}
       WALLET_URL: ${WALLET_URL:?copy .env.example to .env}
-    volumes:
-      - ./betting/src:/app
+
+  # No source volume: the image also copies alembic.ini and migrations/ into
+  # /app, which a ./wallet/src mount would hide.
+  wallet:
+    <<: *backend-service
+    build: ./wallet
+    environment:
+      <<: *service-env
+      DATABASE_URL: ${WALLET_DATABASE_URL:?copy .env.example to .env}
 
   admin:
     <<: *backend-service
     build: ./admin
-    environment:
-      DATABASE_URL: ${ADMIN_DATABASE_URL:?copy .env.example to .env}
     volumes:
       - ./admin/src:/app
+    environment:
+      <<: *service-env
+      DATABASE_URL: ${ADMIN_DATABASE_URL:?copy .env.example to .env}
 
-  # TODO: add wallet once POL-19 is done.
+  postgres:
+    image: postgres:19.0-alpine
+    restart: unless-stopped
+    networks:
+      - backend
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./docker/postgres/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4.4.1-management-alpine
+    restart: unless-stopped
+    networks:
+      - backend
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
 
 networks:
   backend:
     name: politechlotto-backend
+
+volumes:
+  postgres-data:
+  rabbitmq-data:

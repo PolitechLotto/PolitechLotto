@@ -70,7 +70,8 @@ describe("as a guest", () => {
 		["/register", "Załóż konto"],
 		["/leaderboard", "Ranking"],
 		[`/games/${someGame?.id}`, someGame?.name ?? ""],
-		["/players/some-player", "Profil gracza"],
+		[`/players/${ids.player}`, "demo_player"],
+		["/players/nobody_here", "Nie znaleziono gracza"],
 	])("opens %s", async (path, title) => {
 		await renderAt(path);
 

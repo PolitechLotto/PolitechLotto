@@ -1,11 +1,9 @@
-import os
 from functools import lru_cache
+
+from lotto.settings import get_settings
 
 from .broker import MessageBroker
 from .db import Database
-
-DEFAULT_DATABASE_URL = "postgresql+asyncpg://lotto:lotto@localhost:5432/lotto"
-DEFAULT_BROKER_URL = "amqp://guest:guest@localhost:5672/"
 
 
 class Connectors:
@@ -13,8 +11,9 @@ class Connectors:
     broker: MessageBroker
 
     def __init__(self) -> None:
-        self.db = Database(os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL))
-        self.broker = MessageBroker(os.environ.get("BROKER_URL", DEFAULT_BROKER_URL))
+        settings = get_settings()
+        self.db = Database(settings.database_url)
+        self.broker = MessageBroker(settings.broker_url)
 
 
 @lru_cache(maxsize=1)

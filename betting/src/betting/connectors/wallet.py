@@ -1,18 +1,16 @@
-import os
 import uuid
 from http import HTTPStatus
 
 import httpx
 
 from betting.exceptions import InsufficientFunds, UpstreamError
-
-DEFAULT_WALLET_URL = "http://wallet:8000/internal"
+from betting.settings import get_settings
 
 
 class WalletClient:
     def __init__(self, client: httpx.AsyncClient | None = None) -> None:
         self._client = client or httpx.AsyncClient(
-            base_url=os.environ.get("WALLET_URL", DEFAULT_WALLET_URL), timeout=5.0
+            base_url=get_settings().wallet_url, timeout=5.0
         )
 
     async def charge(

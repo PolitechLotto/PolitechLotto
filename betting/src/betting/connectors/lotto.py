@@ -1,4 +1,3 @@
-import os
 import uuid
 from datetime import datetime
 from http import HTTPStatus
@@ -7,8 +6,7 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 from betting.exceptions import GameNotFound, UpstreamError
-
-DEFAULT_LOTTO_URL = "http://lotto:8000/api"
+from betting.settings import get_settings
 
 
 class LottoGameType(BaseModel):
@@ -30,7 +28,7 @@ class LottoGame(BaseModel):
 class LottoClient:
     def __init__(self, client: httpx.AsyncClient | None = None) -> None:
         self._client = client or httpx.AsyncClient(
-            base_url=os.environ.get("LOTTO_URL", DEFAULT_LOTTO_URL), timeout=5.0
+            base_url=get_settings().lotto_url, timeout=5.0
         )
 
     async def get_game(self, game_id: uuid.UUID) -> LottoGame:

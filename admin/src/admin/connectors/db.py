@@ -1,4 +1,3 @@
-import os
 import uuid
 from collections.abc import Sequence
 from datetime import UTC, date, datetime
@@ -6,6 +5,8 @@ from typing import Any
 
 from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from admin.settings import get_settings
 
 from .models import (
     AdminAction,
@@ -19,13 +20,9 @@ from .models import (
     UserActivityReportRow,
 )
 
-DEFAULT_DATABASE_URL = "postgresql+asyncpg://admin:admin@localhost:5432/admin"
-
 
 def create_session_factory(url: str | None = None) -> async_sessionmaker[AsyncSession]:
-    engine = create_async_engine(
-        url or os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)
-    )
+    engine = create_async_engine(url or get_settings().database_url)
     return async_sessionmaker(engine, expire_on_commit=False)
 
 

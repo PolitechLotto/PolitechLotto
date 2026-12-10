@@ -1,0 +1,2 @@
+# Biome formats with LF, so check out LF on every OS (also with core.autocrlf=true).
+* text=auto eol=lf

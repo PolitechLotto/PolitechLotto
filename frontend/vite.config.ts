@@ -18,7 +18,12 @@ const config = defineConfig(({ mode }) => {
 		plugins: [
 			devtools(),
 			tailwindcss(),
-			tanstackRouter({ target: "react", autoCodeSplitting: true }),
+			tanstackRouter({
+				target: "react",
+				// Tests load every route up front instead of lazily inside the first
+				// test of each file, which pushed those tests past the 5 s timeout.
+				autoCodeSplitting: mode !== "test",
+			}),
 			viteReact(),
 		],
 		server: {
@@ -29,6 +34,9 @@ const config = defineConfig(({ mode }) => {
 			environment: "jsdom",
 			include: ["test/**/*.test.{ts,tsx}"],
 			setupFiles: ["./test/setup.ts"],
+			// Page tests render the whole app in jsdom, in parallel; the slowest take
+			// about 3 s on a busy machine, so the 5 s default left too little margin.
+			testTimeout: 15_000,
 			passWithNoTests: true,
 		},
 	};

@@ -47,8 +47,11 @@ async function renderAt(path: string) {
 	return router;
 }
 
+// Pastes instead of typing: one input event instead of a re-render per key,
+// which kept these tests close to the 5 s timeout.
 async function fill(label: string, value: string) {
-	await userEvent.type(await screen.findByLabelText(label), value);
+	await userEvent.click(await screen.findByLabelText(label));
+	await userEvent.paste(value);
 }
 
 describe("login page", () => {

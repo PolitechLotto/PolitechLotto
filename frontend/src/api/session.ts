@@ -9,6 +9,8 @@ export type SessionRole = "guest" | "player" | "admin";
 export interface Session {
 	role: SessionRole;
 	userId: string | null;
+	/** JWT from the auth service, sent by `http.ts` as a bearer token. The mock login sets none. */
+	accessToken?: string | null;
 }
 
 const STORAGE_KEY = "politechlotto.session";
@@ -28,6 +30,10 @@ const listeners = new Set<() => void>();
 
 export function getSession(): Session {
 	return current;
+}
+
+export function getAccessToken(): string | null {
+	return current.accessToken ?? null;
 }
 
 export function setSession(next: Session): void {

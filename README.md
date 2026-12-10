@@ -88,7 +88,12 @@ browser only talks to `localhost:3000`, so there is no CORS setup to do.
 Until POL-53 replaces them with HTTP calls, the functions in `frontend/src/api/` still read the mock
 data in `frontend/public/mock/db.json`, so most pages work without the backend running.
 
-Other scripts: `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format`.
+Other scripts: `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format`, `pnpm check`.
+
+If the native Biome binary can't run (Windows Smart App Control blocks the unsigned `biome.exe`),
+`pnpm check:docker` runs the same check from Biome's Docker image, and `pnpm check:docker --write`
+applies the fixes. The frontend's `.gitattributes` checks files out with LF, which Biome expects,
+also on Windows with `core.autocrlf=true`.
 
 ### Calling the API by hand
 

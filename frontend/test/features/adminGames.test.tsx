@@ -25,7 +25,9 @@ describe("admin games list", () => {
 describe("new game type", () => {
 	it("goes back to the games list after creating a game type", async () => {
 		const router = await renderAt("/admin/games/new");
-		await userEvent.type(await screen.findByLabelText("Nazwa"), "Test Lotto");
+		// Paste: typing re-renders the whole form per key and nears the timeout.
+		await userEvent.click(await screen.findByLabelText("Nazwa"));
+		await userEvent.paste("Test Lotto");
 
 		await userEvent.click(
 			screen.getByRole("button", { name: "Utwórz rodzaj gry" }),

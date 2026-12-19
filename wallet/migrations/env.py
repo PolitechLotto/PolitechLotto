@@ -1,5 +1,6 @@
 import asyncio
 import os
+from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy.engine import Connection
@@ -7,6 +8,9 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from wallet.connectors.db import DEFAULT_DATABASE_URL
 from wallet.connectors.models import Base
+
+if context.config.config_file_name is not None:
+    fileConfig(context.config.config_file_name)
 
 target_metadata = Base.metadata
 DATABASE_URL = os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)

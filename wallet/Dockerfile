@@ -6,9 +6,10 @@ RUN pip3 install --no-cache-dir -r /tmp/requirements.txt && rm /tmp/requirements
 COPY src /app
 COPY alembic.ini /app/alembic.ini
 COPY migrations /app/migrations
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 WORKDIR /app
 # Lets `alembic` (a console script) import the wallet package.
 ENV PYTHONPATH=/app
 
-ENTRYPOINT ["python", "-m", "uvicorn", "--host", "0.0.0.0", "--port", "8000", "--forwarded-allow-ips", "*", "wallet.main:app"]
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["--reload"]

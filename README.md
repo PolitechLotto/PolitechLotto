@@ -34,7 +34,8 @@ working local value. Change `GATEWAY_PORT` there if port 8080 is taken.
 Then create the tables and load the demo data:
 
 ```bash
-make db      # wallet: Alembic migrations, other services: tables from their models
+make db      # wallet: Alembic migrations, lotto/betting: tables from their models
+             # (admin applies its Alembic migrations itself on container start)
 make seed    # demo wallets and transactions
 ```
 

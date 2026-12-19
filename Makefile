@@ -9,7 +9,8 @@ COMPOSE_TEST := docker compose -p politechlotto-test -f docker-compose.yml -f do
 URL          := http://localhost:$(GATEWAY_PORT)
 
 # Services without Alembic migrations yet: their tables are created from the models.
-MODEL_SERVICES := lotto betting admin
+# admin runs its migrations itself when the container starts.
+MODEL_SERVICES := lotto betting
 
 .DEFAULT_GOAL := help
 
@@ -37,7 +38,7 @@ logs: ## Follow the logs (make logs s=wallet for one service)
 ps: ## Show the containers
 	$(COMPOSE) ps
 
-db: ## Create the databases' tables (wallet: Alembic, others: from models)
+db: ## Create the databases' tables (wallet: Alembic, lotto/betting: from models)
 	$(COMPOSE) exec -T wallet alembic upgrade head
 	@for service in $(MODEL_SERVICES); do \
 		$(COMPOSE) exec -T $$service python - $$service < scripts/create_tables.py 2>/dev/null || echo "!! $$service: tables not created (check its requirements)"; \

@@ -120,7 +120,7 @@ erDiagram
         int price
         enum status "active | won | lost | refunded"
         int hits
-        int point_won
+        int points_won
         timestamptz created_at
     }
 ```

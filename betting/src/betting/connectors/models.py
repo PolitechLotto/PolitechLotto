@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import ARRAY, Boolean, DateTime, Enum, Integer, Uuid
+from sqlalchemy import ARRAY, Boolean, DateTime, Enum, Index, Integer, Uuid
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -19,6 +19,10 @@ class CouponStatus(StrEnum):
 
 class Coupon(Base):
     __tablename__ = "coupons"
+    __table_args__ = (
+        Index("ix_coupons_user_id_created_at", "user_id", "created_at"),
+        Index("ix_coupons_game_id", "game_id"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(Uuid)
